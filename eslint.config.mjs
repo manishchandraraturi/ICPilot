@@ -18,6 +18,20 @@ const eslintConfig = [
     files: ['**/*.ts', '**/*.tsx'],
     rules: {
       '@typescript-eslint/no-explicit-any': 'error',
+      'no-restricted-properties': [
+        'error',
+        {
+          object: 'process',
+          property: 'env',
+          message: 'Read process.env only inside src/lib/env.ts.',
+        },
+      ],
+    },
+  },
+  {
+    files: ['src/lib/env.ts', 'scripts/check-env.ts', 'tests/**/*.ts'],
+    rules: {
+      'no-restricted-properties': 'off',
     },
   },
 ];
