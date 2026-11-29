@@ -6,7 +6,7 @@
 
 | Phase | Title | Status | Started | Done | Commit/Tag | Notes |
 |---|---|---|---|---|---|---|
-| P0 | Repo, scaffold, tooling, CI skeleton, health route | TODO | | | | |
+| P0 | Repo, scaffold, tooling, CI skeleton, health route | IN PROGRESS | 2026-11-29 | | | Slice 0a scaffold complete (64124e5); 0b pending |
 | P1 | Design system + app shell (exact glass UI from reference images) | TODO | | | | |
 | P2 | Database, auth, organizations, RLS, demo account, labeled seed data | TODO | | | | |
 | P3 | Core infra: LLM adapter, jobs, live event feed (Supabase Realtime), metering hooks, quota guard, logging | TODO | | | | |
@@ -61,4 +61,5 @@ Status values: `TODO`, `IN PROGRESS`, `BLOCKED`, `DONE`.
 
 ## 6. Slice log (newest first)
 
+- 2026-11-29 · P0/0a · Repo folders, Next.js 16 App Router + TS strict + Tailwind v4 + ESLint/Vitest/Playwright/Drizzle tooling + Zod strict smoke test · 64124e5
 <!-- append slice entries here: date · phase/slice · summary · commit hash -->

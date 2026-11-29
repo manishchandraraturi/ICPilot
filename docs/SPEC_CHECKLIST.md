@@ -72,7 +72,7 @@ Total requirements: **89**
 | `ADD-04` | Compliance: unsubscribe link, suppression list, physical-address footer, no demo sends to real prospects | P13 | Suppressed address cannot be queued | TODO | |
 | `ADD-05` | Job runner with progress + resumable steps (serverless-safe) | P3 | Long discovery survives a 60s limit via chunked steps | TODO | |
 | `ADD-06` | Quota guard for free-tier APIs (Tavily, Hunter, Apollo, LLM) with caching | P3 | Repeat query served from cache; budget counters in settings | TODO | |
-| `ADD-07` | Structured logging + error boundary + /api/health | P0 | Health route lists env + integration status without leaking secrets | TODO | |
+| `ADD-07` | Structured logging + error boundary + /api/health | P0 | Health route lists env + integration status without leaking secrets | IN PROGRESS | P0/0a scaffold complete (64124e5, tests/unit/scaffold.test.ts); env/logger/health in P0/0b |
 | `ADD-08` | Citation evaluation harness proving no hallucinated leads | P20 | Script outputs citation precision; target 100% verified | TODO | |
 | `ADD-09` | Light/dark theme toggle (sun icon in sidebar must work) | P20 | Toggle works; no dead buttons anywhere | TODO | |
 | `ADD-10` | CSV export of leads and analytics | P15 | Download works and matches grid | TODO | |
