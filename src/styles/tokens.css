@@ -1,0 +1,90 @@
+:root {
+  /* Page background: vertical gradient seen on the monitor screen */
+  --bg-top: #4D697F;
+  --bg-upper: #89A1AB;
+  --bg-mid: #C5D7D8;
+  --bg-lower: #DBE9E6;
+  --bg-bottom: #EAF6F2;
+  --bg-base: #F2F9F7;
+  --page-gradient: linear-gradient(
+    180deg,
+    var(--bg-top) 0%,
+    var(--bg-upper) 18%,
+    var(--bg-mid) 38%,
+    var(--bg-lower) 58%,
+    var(--bg-bottom) 80%,
+    var(--bg-base) 100%
+  );
+
+  /* Ink (text and navy buttons) */
+  --ink-900: #173041;
+  --ink-800: #1F3A4C;
+  --ink-600: #4A6272;
+  --ink-400: #7E9099;
+  --ink-200: #B7C4C8;
+  --ink-on-navy: #FFFFFF;
+
+  /* Glass fills (white at different opacity over the gradient) */
+  --glass-1: rgba(255, 255, 255, 0.34);
+  --glass-2: rgba(255, 255, 255, 0.50);
+  --glass-3: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-border-soft: rgba(255, 255, 255, 0.35);
+  --glass-fallback: rgba(244, 250, 248, 0.9);
+  --glass-divider: rgba(255, 255, 255, 0.5);
+  --glass-blur: 18px;
+  --glass-saturate: 140%;
+
+  /* Shadows (very soft, bluish) */
+  --shadow-card: 0 18px 40px -18px rgba(23, 48, 65, 0.28), 0 2px 6px rgba(23, 48, 65, 0.06);
+  --shadow-float: 0 24px 48px -16px rgba(23, 48, 65, 0.34);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+
+  /* Accents */
+  --accent-purple-glow: #A6A7E2;
+  --accent-red-glow: #F26A6A;
+  --accent-brand: #E5483F;
+  --chart-dot-dark: #173041;
+  --chart-dot-grey: #8E9AA0;
+  --chart-hatch: rgba(23, 48, 65, 0.22);
+  --chart-grid: rgba(23, 48, 65, 0.18);
+
+  /* Semantic (small use only, never large fills) */
+  --ok: #2E8F6B;
+  --warn: #C98A1B;
+  --bad: #C4473F;
+  --info: #3C6E9F;
+
+  /* Radii */
+  --r-card: 28px;
+  --r-folder: 30px;
+  --r-tile: 22px;
+  --r-chip: 999px;
+  --r-callout: 20px;
+
+  /* Spacing scale (px) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+
+  /* Layout */
+  --sidebar-w: 248px;
+  --topnav-h: 48px;
+  --header-h: 72px;
+  --panel-gap: 16px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur: 220ms;
+  --dur-slow: 420ms;
+
+  /* Typography */
+  --font-sans: var(--font-urbanist), 'Urbanist', 'Outfit', system-ui, sans-serif;
+}
