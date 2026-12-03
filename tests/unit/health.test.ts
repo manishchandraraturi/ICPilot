@@ -7,6 +7,7 @@ describe('GET /api/health', () => {
   });
 
   it('reports not_built and not_configured defaults when provider keys are absent', async () => {
+    vi.stubEnv('DATABASE_URL', '');
     vi.stubEnv('GOOGLE_GENERATIVE_AI_API_KEY', '');
     vi.stubEnv('LLM_FALLBACK_BASE_URL', '');
     vi.stubEnv('LLM_FALLBACK_API_KEY', '');
@@ -32,7 +33,7 @@ describe('GET /api/health', () => {
     const body = (await response.json()) as Record<string, unknown>;
     expect(body).toEqual({
       ok: true,
-      db: 'not_built',
+      db: 'not_configured',
       graph: 'not_built',
       llm: 'not_configured',
       providers: {
@@ -82,7 +83,7 @@ describe('GET /api/health', () => {
     const body = (await response.json()) as Record<string, unknown>;
     expect(body).toEqual({
       ok: true,
-      db: 'not_built',
+      db: 'not_configured',
       graph: 'not_built',
       llm: 'configured',
       providers: {

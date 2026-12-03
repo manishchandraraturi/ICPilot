@@ -10,7 +10,7 @@ type ProviderStatus = 'configured' | 'not_configured';
 
 interface HealthPayload {
   ok: true;
-  db: 'not_built';
+  db: ProviderStatus;
   graph: 'not_built';
   llm: ProviderStatus;
   providers: {
@@ -51,7 +51,7 @@ function buildHealthPayload(env: ServerEnv): HealthPayload {
 
   return {
     ok: true,
-    db: 'not_built',
+    db: toStatus(Boolean(env.DATABASE_URL)),
     graph: 'not_built',
     llm: toStatus(llmConfigured),
     providers: {

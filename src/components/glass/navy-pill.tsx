@@ -4,7 +4,7 @@ import { cn } from '@/lib/cn';
 
 export type NavyPillSize = 'md' | 'sm';
 
-export interface NavyPillProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
+export interface NavyPillProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   size?: NavyPillSize;
   loading?: boolean;
   leading?: ReactNode;
@@ -24,6 +24,7 @@ export function NavyPill({
   leading,
   trailing,
   disabled = false,
+  type = 'button',
   className,
   children,
   ...rest
@@ -32,7 +33,7 @@ export function NavyPill({
 
   return (
     <button
-      type="button"
+      type={type}
       disabled={isDisabled}
       aria-busy={loading ? true : undefined}
       className={cn(
