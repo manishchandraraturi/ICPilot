@@ -61,6 +61,7 @@ Status values: `TODO`, `IN PROGRESS`, `BLOCKED`, `DONE`.
 
 ## 6. Slice log (newest first)
 
+- 2026-12-03 · P2/2d · Fictional .example demo seed JSONs, Zod seed-loader, scripts/seed-demo.ts, SampleBadge, SampleDataToggle, SAMPLE DATA pill, unit + Postgres integration tests, evidence/P2/sample-data-labeling-1440x900.png (ADD-02 DONE; P2 remains IN PROGRESS awaiting .env.local Supabase keys for ADD-01 live login) · f55ed0e
 - 2026-12-03 · P2/2c · Supabase Auth (@supabase/ssr), org bootstrap, session guard, glass /login + demo server action, evidence/P2/login-1440x900.png (awaiting .env.local Supabase keys for live login) · 8e9da8f
 
 - 2026-12-03 · P2/2b · 0005_integrity_triggers.sql (lead citation, audit_log immutability, suppression_list) + vitest.integration.config.ts + db-integrity.test.ts + rls.test.ts (NOSUPERUSER) · 67ec0b7
