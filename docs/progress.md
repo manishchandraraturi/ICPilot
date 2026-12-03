@@ -61,6 +61,7 @@ Status values: `TODO`, `IN PROGRESS`, `BLOCKED`, `DONE`.
 
 ## 6. Slice log (newest first)
 
+- 2026-12-03 · P2/2b · 0005_integrity_triggers.sql (lead citation, audit_log immutability, suppression_list) + vitest.integration.config.ts + db-integrity.test.ts + rls.test.ts (NOSUPERUSER) · 67ec0b7
 - 2026-12-03 · P2/2a · SQL migrations 0001..0004 (41 tables + RLS), scripts/migrate.ts, modular Drizzle schema, DB client, db-schema.test.ts · e1fd7ee
 - 2026-12-03 · P1/1d · Dense DataGrid + cells, glass states, /design-preview, 4 responsive Playwright screenshots (1440/1280/1024/768), data-grid.test.tsx · ea80254
 - 2026-12-03 · P1/1c · Glass cards (FolderCard, PlusTile, DropZone, HeroMetric, FilterChips) & plain-SVG charts (BandChart, GaugeCard, BarsCard), glass-cards-charts.test.tsx · 96338a8
