@@ -1,0 +1,198 @@
+[
+  {
+    "company": {
+      "id": "33333333-3333-4333-8333-333333333301",
+      "name": "Northwind Logistics",
+      "domain": "northwind-logistics.example",
+      "industry": "Logistics Software",
+      "naics": "541511",
+      "employee_count": 240,
+      "revenue_band": "$25M-$50M",
+      "hq_location": "Chicago, IL",
+      "hq_country": "US",
+      "description": "Mid-market freight visibility and commercial dispatch platform."
+    },
+    "person": {
+      "id": "44444444-4444-4444-8444-444444444401",
+      "full_name": "Jordan Patel",
+      "title": "VP of Revenue Operations",
+      "seniority": "VP",
+      "linkedin_url": "https://linkedin.example/in/jordan-patel"
+    },
+    "lead": {
+      "id": "55555555-5555-4555-8555-555555555501",
+      "stage": "matched",
+      "fit_score": 90,
+      "intent_score": 82,
+      "composite_score": 87,
+      "tier": "A"
+    },
+    "citation": {
+      "source_id": "22222222-2222-4222-8222-222222222201",
+      "url": "https://northwind-logistics.example/careers/revops",
+      "quote": "Northwind Logistics is hiring a VP of Revenue Operations in Chicago to modernize outbound pipeline attribution"
+    },
+    "signal": {
+      "type": "job_posting",
+      "title": "Hiring VP of Revenue Operations",
+      "strength": "0.85",
+      "source_id": "22222222-2222-4222-8222-222222222201",
+      "quote": "modernize outbound pipeline attribution and replace manual spreadsheet prospecting"
+    },
+    "enrichment": {
+      "provider": "hunter",
+      "field": "email",
+      "value": "jordan.patel@northwind-logistics.example",
+      "status": "verified",
+      "confidence": "0.94",
+      "mx_valid": true
+    }
+  },
+  {
+    "company": {
+      "id": "33333333-3333-4333-8333-333333333302",
+      "name": "Solstice Health",
+      "domain": "solstice-health.example",
+      "industry": "Healthcare IT",
+      "naics": "541511",
+      "employee_count": 310,
+      "revenue_band": "$25M-$50M",
+      "hq_location": "Boston, MA",
+      "hq_country": "US",
+      "description": "Clinical workflow automation for regional hospital networks."
+    },
+    "person": {
+      "id": "44444444-4444-4444-8444-444444444402",
+      "full_name": "Maya Chen",
+      "title": "Chief Revenue Officer",
+      "seniority": "C-Level",
+      "linkedin_url": "https://linkedin.example/in/maya-chen"
+    },
+    "lead": {
+      "id": "55555555-5555-4555-8555-555555555502",
+      "stage": "contacted",
+      "fit_score": 86,
+      "intent_score": 88,
+      "composite_score": 87,
+      "tier": "A"
+    },
+    "citation": {
+      "source_id": "22222222-2222-4222-8222-222222222202",
+      "url": "https://solstice-health.example/press/series-b",
+      "quote": "Solstice Health raised a $28M Series B to expand its clinical workflow platform into 120 regional hospital networks"
+    },
+    "signal": {
+      "type": "funding",
+      "title": "Raised $28M Series B",
+      "strength": "0.90",
+      "source_id": "22222222-2222-4222-8222-222222222202",
+      "quote": "appointed Maya Chen as Chief Revenue Officer"
+    },
+    "enrichment": {
+      "provider": "apollo",
+      "field": "email",
+      "value": "maya.chen@solstice-health.example",
+      "status": "unverified",
+      "confidence": "0.68",
+      "mx_valid": true
+    }
+  },
+  {
+    "company": {
+      "id": "33333333-3333-4333-8333-333333333303",
+      "name": "Veridian FinTech",
+      "domain": "veridian-fintech.example",
+      "industry": "Financial Software",
+      "naics": "541511",
+      "employee_count": 420,
+      "revenue_band": "$50M-$100M",
+      "hq_location": "New York, NY",
+      "hq_country": "US",
+      "description": "Enterprise treasury compliance and audit automation."
+    },
+    "person": {
+      "id": "44444444-4444-4444-8444-444444444403",
+      "full_name": "Elena Rostova",
+      "title": "Director of Growth",
+      "seniority": "Director",
+      "linkedin_url": "https://linkedin.example/in/elena-rostova"
+    },
+    "lead": {
+      "id": "55555555-5555-4555-8555-555555555503",
+      "stage": "replied",
+      "fit_score": 80,
+      "intent_score": 76,
+      "composite_score": 78,
+      "tier": "A"
+    },
+    "citation": {
+      "source_id": "22222222-2222-4222-8222-222222222203",
+      "url": "https://veridian-fintech.example/filings/annual-report",
+      "quote": "Veridian FinTech reported 42% year-over-year enterprise growth and noted plans to consolidate its sales intelligence stack"
+    },
+    "signal": {
+      "type": "tech_change",
+      "title": "Sales intelligence stack consolidation",
+      "strength": "0.75",
+      "source_id": "22222222-2222-4222-8222-222222222203",
+      "quote": "plans to consolidate its sales intelligence stack ahead of Q3 compliance audits"
+    },
+    "enrichment": {
+      "provider": "clearbit",
+      "field": "email",
+      "value": null,
+      "status": "not_configured",
+      "confidence": null,
+      "mx_valid": null
+    }
+  },
+  {
+    "company": {
+      "id": "33333333-3333-4333-8333-333333333304",
+      "name": "Kestrel Cloud",
+      "domain": "kestrel-cloud.example",
+      "industry": "Cloud Infrastructure",
+      "naics": "541511",
+      "employee_count": 145,
+      "revenue_band": "$10M-$25M",
+      "hq_location": "Austin, TX",
+      "hq_country": "US",
+      "description": "Automated Kubernetes cost governance for mid-market teams."
+    },
+    "person": {
+      "id": "44444444-4444-4444-8444-444444444404",
+      "full_name": "Marcus Vance",
+      "title": "Head of Partnerships",
+      "seniority": "Director",
+      "linkedin_url": "https://linkedin.example/in/marcus-vance"
+    },
+    "lead": {
+      "id": "55555555-5555-4555-8555-555555555504",
+      "stage": "meeting_booked",
+      "fit_score": 72,
+      "intent_score": 60,
+      "composite_score": 67,
+      "tier": "B"
+    },
+    "citation": {
+      "source_id": "22222222-2222-4222-8222-222222222204",
+      "url": "https://kestrel-cloud.example/about",
+      "quote": "Kestrel Cloud provides automated Kubernetes cost governance for mid-market engineering organizations"
+    },
+    "signal": {
+      "type": "press_mention",
+      "title": "Launched enterprise partner program",
+      "strength": "0.60",
+      "source_id": "22222222-2222-4222-8222-222222222204",
+      "quote": "recently launched an enterprise partner program"
+    },
+    "enrichment": {
+      "provider": "prospeo",
+      "field": "email",
+      "value": "marcus@kestrel-cloud.example",
+      "status": "verified",
+      "confidence": "0.91",
+      "mx_valid": true
+    }
+  }
+]

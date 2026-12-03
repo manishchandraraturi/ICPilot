@@ -1,0 +1,62 @@
+[
+  {
+    "id": "66666666-6666-4666-8666-666666666601",
+    "name": "Orbit CRM",
+    "domain": "orbit-crm.example",
+    "category": "direct",
+    "positioning": "Flat-rate outbound sequence runner for SMB sales teams.",
+    "claim": {
+      "claim": "Lacks source-verified citation checks and graph pathing",
+      "source_id": "22222222-2222-4222-8222-222222222205",
+      "quote": "without source-verified citation checks or knowledge graph pathing",
+      "verified": true
+    },
+    "pricing": {
+      "tier_name": "Pro",
+      "price_text": "$99/seat/mo",
+      "packaging": "Per-seat monthly",
+      "is_public": true,
+      "source_id": "22222222-2222-4222-8222-222222222205"
+    }
+  },
+  {
+    "id": "66666666-6666-4666-8666-666666666602",
+    "name": "Pulse Outreach",
+    "domain": "pulse-outreach.example",
+    "category": "indirect",
+    "positioning": "High-volume cold email template platform.",
+    "claim": {
+      "claim": "Requires custom enterprise sales quotes",
+      "source_id": "22222222-2222-4222-8222-222222222206",
+      "quote": "requires enterprise prospects to contact sales for custom annual pricing",
+      "verified": true
+    },
+    "pricing": {
+      "tier_name": null,
+      "price_text": "Pricing not public",
+      "packaging": "Custom annual",
+      "is_public": false,
+      "source_id": "22222222-2222-4222-8222-222222222206"
+    }
+  },
+  {
+    "id": "66666666-6666-4666-8666-666666666603",
+    "name": "Manual Spreadsheets",
+    "domain": "manual-sheet.example",
+    "category": "alternative",
+    "positioning": "Ad-hoc spreadsheet prospecting and manual web research.",
+    "claim": {
+      "claim": "Replaced by automated outbound attribution",
+      "source_id": "22222222-2222-4222-8222-222222222201",
+      "quote": "replace manual spreadsheet prospecting across its 240-person commercial team",
+      "verified": true
+    },
+    "pricing": {
+      "tier_name": null,
+      "price_text": "Pricing not public",
+      "packaging": "Internal labor",
+      "is_public": false,
+      "source_id": "22222222-2222-4222-8222-222222222201"
+    }
+  }
+]

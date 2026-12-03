@@ -29,7 +29,7 @@ const eslintConfig = [
     },
   },
   {
-    files: ['src/lib/env.ts', 'scripts/check-env.ts', 'scripts/migrate.ts', 'tests/**/*.ts'],
+    files: ['src/lib/env.ts', 'scripts/check-env.ts', 'scripts/migrate.ts', 'scripts/seed-demo.ts', 'tests/**/*.ts'],
     rules: {
       'no-restricted-properties': 'off',
     },

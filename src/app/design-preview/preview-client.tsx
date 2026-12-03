@@ -7,6 +7,8 @@ import {
   CitationChip,
   DataGrid,
   EnrichmentCell,
+  SampleBadge,
+  SampleDataToggle,
   ScoreBar,
   TierPill,
   type EnrichmentStatus,
@@ -129,7 +131,16 @@ const PREVIEW_ROWS: PreviewRow[] = [
 ];
 
 const COLUMNS: LegacyColumnDef<PreviewRow, unknown>[] = [
-  { accessorKey: 'company', header: 'Account' },
+  {
+    accessorKey: 'company',
+    header: 'Account',
+    cell: ({ row }) => (
+      <div className="flex items-center gap-2">
+        <span>{row.original.company}</span>
+        <SampleBadge isDemo />
+      </div>
+    ),
+  },
   { accessorKey: 'contact', header: 'Role' },
   {
     id: 'enrichment',
@@ -170,12 +181,13 @@ export function DesignPreviewClient() {
   const [selectedFilters, setSelectedFilters] = useState<Record<string, string[]>>({
     tier: ['A'],
   });
+  const [includeSample, setIncludeSample] = useState(true);
   const [retryCount, setRetryCount] = useState(0);
 
   return (
     <AppShell
       title="Component Preview"
-      contextLabel="Component Preview"
+      contextLabel="SAMPLE DATA"
       counts={{ pendingSuggestions: 2, newLeads: 15, pendingApprovals: 3 }}
       dockView={dockView}
       onDockChange={setDockView}
@@ -277,8 +289,15 @@ export function DesignPreviewClient() {
             </div>
           </section>
 
-          <section aria-label="Dense data grid">
-            <DataGrid data={PREVIEW_ROWS} columns={COLUMNS} />
+          <section aria-label="Dense data grid" className="space-y-[var(--s-3)]">
+            <div className="flex items-center justify-end">
+              <SampleDataToggle
+                checked={includeSample}
+                onChange={setIncludeSample}
+                demoCount={PREVIEW_ROWS.length}
+              />
+            </div>
+            <DataGrid data={includeSample ? PREVIEW_ROWS : []} columns={COLUMNS} />
           </section>
 
           <section aria-label="Interaction states" className="grid grid-cols-1 gap-[var(--s-4)] md:grid-cols-3">

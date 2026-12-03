@@ -1,0 +1,50 @@
+[
+  {
+    "id": "22222222-2222-4222-8222-222222222201",
+    "url": "https://northwind-logistics.example/careers/revops",
+    "title": "Northwind Logistics Careers",
+    "source_type": "job_posting",
+    "content_hash": "demo-hash-nw-01",
+    "text": "Northwind Logistics is hiring a VP of Revenue Operations in Chicago to modernize outbound pipeline attribution and replace manual spreadsheet prospecting across its 240-person commercial team."
+  },
+  {
+    "id": "22222222-2222-4222-8222-222222222202",
+    "url": "https://solstice-health.example/press/series-b",
+    "title": "Solstice Health Series B Announcement",
+    "source_type": "press",
+    "content_hash": "demo-hash-sh-02",
+    "text": "Solstice Health raised a $28M Series B to expand its clinical workflow platform into 120 regional hospital networks and appointed Maya Chen as Chief Revenue Officer."
+  },
+  {
+    "id": "22222222-2222-4222-8222-222222222203",
+    "url": "https://veridian-fintech.example/filings/annual-report",
+    "title": "Veridian FinTech Annual Filing",
+    "source_type": "filing",
+    "content_hash": "demo-hash-vf-03",
+    "text": "Veridian FinTech reported 42% year-over-year enterprise growth and noted plans to consolidate its sales intelligence stack ahead of Q3 compliance audits."
+  },
+  {
+    "id": "22222222-2222-4222-8222-222222222204",
+    "url": "https://kestrel-cloud.example/about",
+    "title": "Kestrel Cloud Platform Overview",
+    "source_type": "website",
+    "content_hash": "demo-hash-kc-04",
+    "text": "Kestrel Cloud provides automated Kubernetes cost governance for mid-market engineering organizations and recently launched an enterprise partner program."
+  },
+  {
+    "id": "22222222-2222-4222-8222-222222222205",
+    "url": "https://orbit-crm.example/pricing",
+    "title": "Orbit CRM Public Pricing",
+    "source_type": "website",
+    "content_hash": "demo-hash-oc-05",
+    "text": "Orbit CRM offers a flat $99 per seat monthly tier for outbound sequences without source-verified citation checks or knowledge graph pathing."
+  },
+  {
+    "id": "22222222-2222-4222-8222-222222222206",
+    "url": "https://pulse-outreach.example/platform",
+    "title": "Pulse Outreach Platform",
+    "source_type": "website",
+    "content_hash": "demo-hash-po-06",
+    "text": "Pulse Outreach focuses on high-volume cold email templates and requires enterprise prospects to contact sales for custom annual pricing."
+  }
+]

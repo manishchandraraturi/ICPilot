@@ -1,13 +1,22 @@
 import Link from 'next/link';
+import { SampleBadge } from '@/components/data';
 import { Surface } from '@/components/glass';
+import { getServerEnv } from '@/lib/env';
 
 export default function HomePage() {
+  const { APP_MODE } = getServerEnv();
+  const isDemoMode = APP_MODE === 'demo';
+
   return (
     <Surface className="p-[var(--s-6)]">
-      <h2 className="type-card-title">Welcome to ICPilot</h2>
+      <div className="flex items-center gap-[var(--s-3)]">
+        <h2 className="type-card-title">Welcome to ICPilot</h2>
+        <SampleBadge isDemo={isDemoMode} />
+      </div>
       <p className="mt-2 max-w-xl type-sublabel">
-        No product intake or discovered leads yet. Start by describing your product to generate a
-        verified Ideal Customer Profile.
+        {isDemoMode
+          ? 'Sample dataset mode is active (fictional .example entities only, never mixed with real leads).'
+          : 'No product intake or discovered leads yet. Start by describing your product to generate a verified Ideal Customer Profile.'}
       </p>
       <div className="mt-[var(--s-5)]">
         <Link
