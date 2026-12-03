@@ -74,7 +74,7 @@ export function BarsCard({
   subtitle,
   items,
   callout,
-  formatTick = (n) => n.toLocaleString(),
+  formatTick = (n) => n.toLocaleString('en-US'),
   className,
 }: BarsCardProps) {
   const [calloutDismissed, setCalloutDismissed] = useState(false);

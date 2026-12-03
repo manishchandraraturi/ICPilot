@@ -177,4 +177,38 @@
     transition: none;
     transform: none;
   }
+
+  .glass-skeleton {
+    animation: none;
+  }
+}
+
+@keyframes glass-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.glass-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--skeleton-base) 25%,
+    var(--skeleton-sweep) 50%,
+    var(--skeleton-base) 75%
+  );
+  background-size: 200% 100%;
+  animation: glass-shimmer 1.6s infinite linear;
+  border-radius: var(--r-tile);
+}
+
+.dense-grid-row {
+  height: 40px;
+  border-bottom: 1px solid var(--grid-hairline);
+}
+
+.dense-grid-row:hover {
+  background: var(--grid-row-hover);
 }

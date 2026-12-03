@@ -28,7 +28,7 @@ export function BandChart({
   upperLabel = 'Upper series',
   lowerLabel = 'Lower series',
   callout,
-  formatValue = (n) => n.toLocaleString(),
+  formatValue = (n) => n.toLocaleString('en-US'),
   className,
 }: BandChartProps) {
   const patternId = useId();

@@ -113,6 +113,7 @@ export function Sidebar({
         <div className="grid grid-cols-2 gap-[var(--s-2)] lg:grid-cols-1 xl:grid-cols-2">
           <Link
             href="/"
+            prefetch={false}
             onClick={onCloseMobile}
             title="Home"
             className={cn(
@@ -125,6 +126,7 @@ export function Sidebar({
           </Link>
           <Link
             href="/dashboard"
+            prefetch={false}
             onClick={onCloseMobile}
             title="Dashboard"
             className={cn(
@@ -208,6 +210,7 @@ export function Sidebar({
                             <Link
                               key={item.href}
                               href={item.href}
+                              prefetch={false}
                               onClick={onCloseMobile}
                               title={item.label}
                               className={cn(

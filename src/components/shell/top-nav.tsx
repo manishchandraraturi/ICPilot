@@ -92,6 +92,7 @@ export function TopNav({
               <Link
                 key={tab.href}
                 href={tab.href}
+                prefetch={false}
                 className={cn(
                   'focus-ring rounded-[var(--r-chip)] px-1 py-0.5 text-[14px] transition-colors',
                   isActive

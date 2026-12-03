@@ -87,4 +87,10 @@
 
   /* Typography */
   --font-sans: var(--font-urbanist), 'Urbanist', 'Outfit', system-ui, sans-serif;
+
+  /* Dense grid & skeleton */
+  --grid-hairline: rgba(23, 48, 65, 0.08);
+  --grid-row-hover: rgba(255, 255, 255, 0.45);
+  --skeleton-base: rgba(255, 255, 255, 0.28);
+  --skeleton-sweep: rgba(255, 255, 255, 0.40);
 }

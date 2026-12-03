@@ -100,7 +100,7 @@ export function AgentDrawer({
       </div>
 
       <footer className="flex items-center justify-between border-t border-[var(--glass-divider)] pt-[var(--s-3)] type-sublabel tnum">
-        <span>Tokens: {totalTokens.toLocaleString()}</span>
+        <span>Tokens: {totalTokens.toLocaleString('en-US')}</span>
         <span>Cost: ${totalCostUsd.toFixed(4)}</span>
       </footer>
     </aside>
