@@ -7,7 +7,7 @@
 | Phase | Title | Status | Started | Done | Commit/Tag | Notes |
 |---|---|---|---|---|---|---|
 | P0 | Repo, scaffold, tooling, CI skeleton, health route | DONE | 2026-11-29 | 2026-11-29 | a75c27f / phase-P0-done | Slices 0a (64124e5) + 0b (a75c27f) complete; ADD-07 DONE |
-| P1 | Design system + app shell (exact glass UI from reference images) | IN PROGRESS | 2026-12-02 | | | Slice 1a tokens, Urbanist, glass.css, primitives complete (d9accae); 1b-1d pending |
+| P1 | Design system + app shell (exact glass UI from reference images) | DONE | 2026-12-02 | 2026-12-03 | ea80254 / phase-P1-done | Slices 1a–1d complete; /design-preview screenshots verified |
 | P2 | Database, auth, organizations, RLS, demo account, labeled seed data | TODO | | | | |
 | P3 | Core infra: LLM adapter, jobs, live event feed (Supabase Realtime), metering hooks, quota guard, logging | TODO | | | | |
 | P4 | Module 1a: Product intake (chat + structured form) | TODO | | | | |
@@ -61,6 +61,7 @@ Status values: `TODO`, `IN PROGRESS`, `BLOCKED`, `DONE`.
 
 ## 6. Slice log (newest first)
 
+- 2026-12-03 · P1/1d · Dense DataGrid + cells, glass states, /design-preview, 4 responsive Playwright screenshots (1440/1280/1024/768), data-grid.test.tsx · ea80254
 - 2026-12-03 · P1/1c · Glass cards (FolderCard, PlusTile, DropZone, HeroMetric, FilterChips) & plain-SVG charts (BandChart, GaugeCard, BarsCard), glass-cards-charts.test.tsx · 96338a8
 - 2026-12-03 · P1/1b · App Shell (TopNav, Sidebar, PageHeader, Dock, AgentDrawer, AppShell), (app) layout/page, shell.test.tsx · cabb314
 - 2026-12-02 · P1/1a · Design tokens, Urbanist font, glass.css, 6 glass primitives, token/primitive unit tests · d9accae
