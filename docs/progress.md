@@ -9,7 +9,7 @@
 | P0 | Repo, scaffold, tooling, CI skeleton, health route | DONE | 2026-11-29 | 2026-11-29 | a75c27f / phase-P0-done | Slices 0a (64124e5) + 0b (a75c27f) complete; ADD-07 DONE |
 | P1 | Design system + app shell (exact glass UI from reference images) | DONE | 2026-12-02 | 2026-12-03 | ea80254 / phase-P1-done | Slices 1a–1d complete; /design-preview screenshots verified |
 | P2 | Database, auth, organizations, RLS, demo account, labeled seed data | IN PROGRESS | 2026-12-03 | | | Slice 2a migrations, Drizzle schema, DB client, RLS complete (e1fd7ee); 2b-2d pending |
-| P3 | Core infra: LLM adapter, jobs, live event feed (Supabase Realtime), metering hooks, quota guard, logging | TODO | | | | |
+| P3 | Core infra: LLM adapter, jobs, live event feed (Supabase Realtime), metering hooks, quota guard, logging | IN PROGRESS | 2026-12-03 | | | Slice 3a LlmClient, 768-dim embeddings, fallback client, and token/cost telemetry complete |
 | P4 | Module 1a: Product intake (chat + structured form) | TODO | | | | |
 | P5 | Module 1b: ICP engine, confidence scores, expansion, accept/adjust/dismiss | TODO | | | | |
 | P6 | Search, scraping, RAG store (sources, chunks, embeddings, SSRF guard) | TODO | | | | |

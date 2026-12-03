@@ -52,7 +52,7 @@ Total requirements: **89**
 | `ANA-02` | Split-test analytics across message templates, channels, and value propositions | P15 | Variant table: sent, replied, rate, sample size warning | TODO | |
 | `UI-01` | Hybrid layout: clean editorial look + dense spreadsheet-style operating surface | P1 | Data grids are dense (40px rows) inside the glass shell | DONE | src/components/data/data-grid.tsx (.dense-grid-row 40px) + tests/unit/data-grid.test.tsx + evidence/P1/design-preview-1440x900.png (ea80254) |
 | `UI-02` | Inline enrichment indicators and confidence scores inside data grids | P11 | Grid cells show verified / unverified / not_configured + score | TODO | |
-| `UI-03` | Collapsible live 'Agent Thinking' panel: reasoning steps, graph traversals, validation logs | P3 | Panel streams real events from agent_events via Supabase Realtime | TODO | |
+| `UI-03` | Collapsible live 'Agent Thinking' panel: reasoning steps, graph traversals, validation logs | P3 | Panel streams real events from agent_events via Supabase Realtime | IN PROGRESS | `src/lib/llm/telemetry.ts` (`recordLlmTelemetry` writes `llm_usage` to `agent_events`) |
 | `UI-04` | Composite Fit & Intent score 0-100 with Tier A/B/C | P10 | Score + tier + breakdown tooltip on every lead | TODO | |
 | `BND-01` | Band: Planner/Architect agent role | P18 | Role exists, visible in agent stream | TODO | |
 | `BND-02` | Band: Builder agent role (API calls, graph mutations, outreach drafting) | P18 | Role exists and performs real tasks | TODO | |
@@ -71,7 +71,7 @@ Total requirements: **89**
 | `ADD-03` | Dispatch modes dry_run (default) / sandbox / live, controlled by env + org setting | P13 | dry_run never calls a provider; live needs explicit flag | TODO | |
 | `ADD-04` | Compliance: unsubscribe link, suppression list, physical-address footer, no demo sends to real prospects | P13 | Suppressed address cannot be queued | TODO | |
 | `ADD-05` | Job runner with progress + resumable steps (serverless-safe) | P3 | Long discovery survives a 60s limit via chunked steps | TODO | |
-| `ADD-06` | Quota guard for free-tier APIs (Tavily, Hunter, Apollo, LLM) with caching | P3 | Repeat query served from cache; budget counters in settings | TODO | |
+| `ADD-06` | Quota guard for free-tier APIs (Tavily, Hunter, Apollo, LLM) with caching | P3 | Repeat query served from cache; budget counters in settings | IN PROGRESS | `src/lib/llm/telemetry.ts` (`usage_events` `llm_tokens`) + `src/lib/llm/pricing.ts` (`estimateLlmCostUsd`) |
 | `ADD-07` | Structured logging + error boundary + /api/health | P0 | Health route lists env + integration status without leaking secrets | DONE | src/lib/env.ts, src/lib/result.ts, src/lib/errors.ts, src/lib/logger.ts, src/app/error.tsx, src/app/global-error.tsx, src/app/api/health/route.ts, scripts/check-env.ts; tests/unit/{result-errors,env,logger,health}.test.ts; commit a75c27f |
 | `ADD-08` | Citation evaluation harness proving no hallucinated leads | P20 | Script outputs citation precision; target 100% verified | TODO | |
 | `ADD-09` | Light/dark theme toggle (sun icon in sidebar must work) | P20 | Toggle works; no dead buttons anywhere | TODO | |
