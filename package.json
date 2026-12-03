@@ -12,7 +12,7 @@
     "test:e2e": "playwright test",
     "format": "prettier --write .",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate",
+    "db:migrate": "tsx scripts/migrate.ts",
     "seed:demo": "tsx scripts/seed-demo.ts",
     "eval:citations": "tsx scripts/eval-citations.ts",
     "graph:rebuild": "tsx scripts/rebuild-graph.ts",

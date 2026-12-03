@@ -29,9 +29,29 @@ const eslintConfig = [
     },
   },
   {
-    files: ['src/lib/env.ts', 'scripts/check-env.ts', 'tests/**/*.ts'],
+    files: ['src/lib/env.ts', 'scripts/check-env.ts', 'scripts/migrate.ts', 'tests/**/*.ts'],
     rules: {
       'no-restricted-properties': 'off',
+    },
+  },
+  {
+    files: ['src/components/**/*.ts', 'src/components/**/*.tsx'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@/lib/db/client',
+              message: 'Server DB client must never be imported into UI components.',
+            },
+            {
+              name: '@/lib/auth/service-role',
+              message: 'Service-role client must never be imported into UI components.',
+            },
+          ],
+        },
+      ],
     },
   },
 ];
