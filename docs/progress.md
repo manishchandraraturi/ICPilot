@@ -57,9 +57,11 @@ Status values: `TODO`, `IN PROGRESS`, `BLOCKED`, `DONE`.
 
 ## 5. Open questions for the human
 
-- (none yet)
+- Need Supabase Auth & DB env vars in `.env.local` to verify live one-click demo login (`ADD-01`): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `DATABASE_URL`, `DEMO_USER_EMAIL`, `DEMO_USER_PASSWORD`.
 
 ## 6. Slice log (newest first)
+
+- 2026-12-03 · P2/2c · Supabase Auth (@supabase/ssr), org bootstrap, session guard, glass /login + demo server action, evidence/P2/login-1440x900.png (awaiting .env.local Supabase keys for live login) · 8e9da8f
 
 - 2026-12-03 · P2/2b · 0005_integrity_triggers.sql (lead citation, audit_log immutability, suppression_list) + vitest.integration.config.ts + db-integrity.test.ts + rls.test.ts (NOSUPERUSER) · 67ec0b7
 - 2026-12-03 · P2/2a · SQL migrations 0001..0004 (41 tables + RLS), scripts/migrate.ts, modular Drizzle schema, DB client, db-schema.test.ts · e1fd7ee

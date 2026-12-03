@@ -66,7 +66,7 @@ Total requirements: **89**
 | `FLX-03` | Cost allocation: per-lead outreach cost mapped to the billing ledger | P17 | Lead detail shows cost; ledger row per lead | TODO | |
 | `SNK-01` | Snyk vulnerability scanning on outbound data-dispatching services | P19 | Scan results for messaging + enrichment modules | TODO | |
 | `SNK-02` | SAST and SCA embedded in CI/CD pipeline | P19 | CI job runs snyk code test + snyk test and fails on high | TODO | |
-| `ADD-01` | Login (Supabase Auth) + ready demo account so judges do not sign up | P2 | Judge can log in with demo creds in one click | IN PROGRESS | P2/2a organizations, org_members, founder_profile, RLS in db/migrations/0001 & 0004 + src/lib/db/schema/tenancy.ts (e1fd7ee); Auth/login in 2c |
+| `ADD-01` | Login (Supabase Auth) + ready demo account so judges do not sign up | P2 | Judge can log in with demo creds in one click | IN PROGRESS | P2/2c src/lib/auth/{supabase-server,service-role,bootstrap,session}.ts + src/app/(auth)/login/{page,login-form,actions}.tsx + tests/unit/auth.test.tsx + evidence/P2/login-1440x900.png (8e9da8f); awaiting .env.local Supabase keys for live login |
 | `ADD-02` | Demo dataset mode, always labeled 'SAMPLE DATA' in UI; never mixed with real leads | P2 | Banner + badge; is_demo flag on rows | IN PROGRESS | P2/2a is_demo columns across business tables in db/migrations/0001..0002 & Drizzle schema (e1fd7ee); seed + UI labeling in 2d |
 | `ADD-03` | Dispatch modes dry_run (default) / sandbox / live, controlled by env + org setting | P13 | dry_run never calls a provider; live needs explicit flag | TODO | |
 | `ADD-04` | Compliance: unsubscribe link, suppression list, physical-address footer, no demo sends to real prospects | P13 | Suppressed address cannot be queued | TODO | |
