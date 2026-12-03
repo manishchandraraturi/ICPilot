@@ -52,7 +52,7 @@ Total requirements: **89**
 | `ANA-02` | Split-test analytics across message templates, channels, and value propositions | P15 | Variant table: sent, replied, rate, sample size warning | TODO | |
 | `UI-01` | Hybrid layout: clean editorial look + dense spreadsheet-style operating surface | P1 | Data grids are dense (40px rows) inside the glass shell | DONE | src/components/data/data-grid.tsx (.dense-grid-row 40px) + tests/unit/data-grid.test.tsx + evidence/P1/design-preview-1440x900.png (ea80254) |
 | `UI-02` | Inline enrichment indicators and confidence scores inside data grids | P11 | Grid cells show verified / unverified / not_configured + score | TODO | |
-| `UI-03` | Collapsible live 'Agent Thinking' panel: reasoning steps, graph traversals, validation logs | P3 | Panel streams real events from agent_events via Supabase Realtime | IN PROGRESS | `src/lib/llm/telemetry.ts` (`recordLlmTelemetry` writes `llm_usage` to `agent_events`) |
+| `UI-03` | Collapsible live 'Agent Thinking' panel: reasoning steps, graph traversals, validation logs | P3 | Panel streams real events from agent_events via Supabase Realtime | DONE | `src/lib/events/*`, `src/app/api/events/route.ts`, `src/components/shell/agent-drawer.tsx`, `src/app/(app)/settings/*`; `tests/unit/events-billing-p3c.test.tsx`, `tests/integration/events-billing.test.ts`, `evidence/P3/settings-agent-drawer-1440x900.png` |
 | `UI-04` | Composite Fit & Intent score 0-100 with Tier A/B/C | P10 | Score + tier + breakdown tooltip on every lead | TODO | |
 | `BND-01` | Band: Planner/Architect agent role | P18 | Role exists, visible in agent stream | TODO | |
 | `BND-02` | Band: Builder agent role (API calls, graph mutations, outreach drafting) | P18 | Role exists and performs real tasks | TODO | |

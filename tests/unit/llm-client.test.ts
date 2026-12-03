@@ -196,6 +196,6 @@ describe('LlmClient', () => {
     expect(inserted).toHaveLength(2);
     expect(inserted[0]?.values.eventName).toBe('llm_tokens');
     expect(inserted[0]?.values.quantity).toBe('150');
-    expect(inserted[1]?.values.type).toBe('llm_usage');
+    expect(inserted[1]?.values.type).toBe('reason');
   });
 });

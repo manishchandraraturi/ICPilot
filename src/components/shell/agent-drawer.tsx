@@ -1,8 +1,66 @@
 'use client';
 
-import { PanelRightOpen, Sparkles, X } from 'lucide-react';
-import { Badge, CircleButton } from '@/components/glass';
+import {
+  AlertTriangle,
+  CheckCircle2,
+  Coins,
+  Globe,
+  MessageSquare,
+  Network,
+  PanelRightOpen,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  UserPlus,
+  X,
+  XCircle,
+} from 'lucide-react';
+import { Badge, CircleButton, type BadgeTone } from '@/components/glass';
 import { cn } from '@/lib/cn';
+
+const EVENT_TONE_MAP: Record<string, BadgeTone> = {
+  reason: 'info',
+  search: 'info',
+  fetch: 'info',
+  cite_ok: 'ok',
+  cite_reject: 'warn',
+  graph: 'info',
+  enrich: 'info',
+  validate: 'ok',
+  meter: 'info',
+  agent_msg: 'info',
+  approval: 'ok',
+  error: 'bad',
+};
+
+function renderEventIcon(type: string) {
+  const cls = 'h-3 w-3 shrink-0';
+  switch (type) {
+    case 'search':
+      return <Search className={cls} aria-hidden="true" />;
+    case 'fetch':
+      return <Globe className={cls} aria-hidden="true" />;
+    case 'cite_ok':
+      return <CheckCircle2 className={cls} aria-hidden="true" />;
+    case 'cite_reject':
+      return <AlertTriangle className={cls} aria-hidden="true" />;
+    case 'graph':
+      return <Network className={cls} aria-hidden="true" />;
+    case 'enrich':
+      return <UserPlus className={cls} aria-hidden="true" />;
+    case 'validate':
+    case 'approval':
+      return <ShieldCheck className={cls} aria-hidden="true" />;
+    case 'meter':
+      return <Coins className={cls} aria-hidden="true" />;
+    case 'agent_msg':
+      return <MessageSquare className={cls} aria-hidden="true" />;
+    case 'error':
+      return <XCircle className={cls} aria-hidden="true" />;
+    default:
+      return <Sparkles className={cls} aria-hidden="true" />;
+  }
+}
 
 export interface AgentEventItem {
   id: string;
@@ -80,7 +138,12 @@ export function AgentDrawer({
           events.map((event) => (
             <div key={event.id} className="glass-tile p-[var(--s-3)]">
               <div className="flex items-center justify-between gap-2">
-                <Badge tone="info">{event.type}</Badge>
+                <Badge tone={EVENT_TONE_MAP[event.type] ?? 'info'}>
+                  <span className="inline-flex items-center gap-1">
+                    {renderEventIcon(event.type)}
+                    {event.type}
+                  </span>
+                </Badge>
                 <span className="type-axis tnum">{event.ts}</span>
               </div>
               <p className="mt-1.5 text-[13px] leading-[18px] text-[var(--ink-900)]">

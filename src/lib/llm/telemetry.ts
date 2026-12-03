@@ -63,16 +63,18 @@ export async function recordLlmTelemetry(
       await db.insert(agentEvents).values({
         orgId: record.context.orgId,
         runId: record.context.runId,
-        type: 'llm_usage',
+        type: 'reason',
         message: `${record.context.operation} (${record.provider}/${record.model})`,
         data: {
+          kind: 'llm_usage',
+          purpose: record.context.operation,
           provider: record.provider,
           model: record.model,
           tokensIn: record.tokensIn,
           tokensOut: record.tokensOut,
           costUsd,
           truncated: record.truncated,
-          durationMs: record.durationMs,
+          latencyMs: record.durationMs,
         },
       });
     }

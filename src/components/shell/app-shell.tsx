@@ -8,6 +8,7 @@ import { type SavedViewItem, type SidebarCounts } from '@/components/shell/nav-c
 import { PageHeader } from '@/components/shell/page-header';
 import { Sidebar } from '@/components/shell/sidebar';
 import { TopNav } from '@/components/shell/top-nav';
+import { useAgentEvents } from '@/lib/events/use-agent-events';
 
 export interface AppShellProps {
   title: string;
@@ -17,6 +18,9 @@ export interface AppShellProps {
   dockView?: DockView;
   onDockChange?: (view: DockView) => void;
   events?: AgentEventItem[];
+  runId?: string | null;
+  agentDrawerOpen?: boolean;
+  onAgentDrawerOpenChange?: (open: boolean) => void;
   children: ReactNode;
 }
 
@@ -29,12 +33,34 @@ export function AppShell({
   dockView,
   onDockChange,
   events,
+  runId = null,
+  agentDrawerOpen: controlledDrawerOpen,
+  onAgentDrawerOpenChange,
   children,
 }: AppShellProps) {
   const pathname = usePathname() || '/';
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [agentDrawerOpen, setAgentDrawerOpen] = useState(false);
+  const [internalDrawerOpen, setInternalDrawerOpen] = useState(false);
   const [filterValue, setFilterValue] = useState('');
+  const agentDrawerOpen = controlledDrawerOpen ?? internalDrawerOpen;
+  const setAgentDrawerOpen = (next: boolean | ((prev: boolean) => boolean)) => {
+    const resolved = typeof next === 'function' ? next(agentDrawerOpen) : next;
+    if (onAgentDrawerOpenChange) {
+      onAgentDrawerOpenChange(resolved);
+    } else {
+      setInternalDrawerOpen(resolved);
+    }
+  };
+  const live = useAgentEvents({ runId, enabled: events === undefined });
+  const drawerEvents: AgentEventItem[] =
+    events ??
+    live.events.map((ev) => ({
+      id: String(ev.id),
+      ts: ev.ts,
+      type: ev.type,
+      message: ev.message,
+      details: Object.keys(ev.data).length > 0 ? ev.data : undefined,
+    }));
 
   return (
     <div className="flex min-h-screen flex-col p-[var(--s-4)]">
@@ -80,7 +106,10 @@ export function AppShell({
       <AgentDrawer
         open={agentDrawerOpen}
         onToggle={() => setAgentDrawerOpen((prev) => !prev)}
-        events={events}
+        events={drawerEvents}
+        isStreaming={events === undefined && live.mode === 'realtime'}
+        totalTokens={events === undefined ? live.totals.tokens : 0}
+        totalCostUsd={events === undefined ? live.totals.costUsd : 0}
       />
     </div>
   );
