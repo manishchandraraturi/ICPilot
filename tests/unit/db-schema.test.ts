@@ -78,6 +78,7 @@ describe('Drizzle schema and SQL migrations', () => {
       '0002_leads_signals_competitors_enrichment.sql',
       '0003_outreach_pipeline_infra_billing_agents.sql',
       '0004_indexes_and_rls.sql',
+      '0005_integrity_triggers.sql',
     ];
     const combinedSql = files.map((f) => readFileSync(resolve(migrationsDir, f), 'utf8')).join('\n');
 
@@ -96,6 +97,9 @@ describe('Drizzle schema and SQL migrations', () => {
     expect(combinedSql).toContain('idx_usage_events_org_synced');
     expect(combinedSql).toContain('idx_agent_events_org_run_id');
     expect(combinedSql).toContain('enable row level security');
+    expect(combinedSql).toContain('enforce_lead_has_verified_citation');
+    expect(combinedSql).toContain('audit_log_immutable');
+    expect(combinedSql).toContain('enforce_suppression_list');
   });
 
   it('rejects modified applied migration checksums (negative append-only test)', () => {
