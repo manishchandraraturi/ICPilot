@@ -61,6 +61,7 @@ Status values: `TODO`, `IN PROGRESS`, `BLOCKED`, `DONE`.
 
 ## 6. Slice log (newest first)
 
+- 2026-12-03 · P1/1b · App Shell (TopNav, Sidebar, PageHeader, Dock, AgentDrawer, AppShell), (app) layout/page, shell.test.tsx · cabb314
 - 2026-12-02 · P1/1a · Design tokens, Urbanist font, glass.css, 6 glass primitives, token/primitive unit tests · d9accae
 - 2026-11-29 · P0/0b · Zod env, Result, AppError + HTTP map, redacting pino logger, error boundaries, /api/health, check-env, ESLint process.env guard, unit tests · a75c27f
 - 2026-11-29 · P0/0a · Repo folders, Next.js 16 App Router + TS strict + Tailwind v4 + ESLint/Vitest/Playwright/Drizzle tooling + Zod strict smoke test · 64124e5

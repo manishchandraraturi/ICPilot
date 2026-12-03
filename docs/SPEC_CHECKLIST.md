@@ -80,18 +80,18 @@ Total requirements: **89**
 | `DSN-01` | Page background gradient: slate-blue top fading to pale mint-white | P1 | Matches design.md tokens | IN PROGRESS | P1/1a tokens.css (--page-gradient) & glass.css (.page-bg), tests/unit/design-tokens.test.ts (d9accae); /design-preview screenshot in 1d |
 | `DSN-02` | Glass surface system (translucent fill, blur, white hairline border, soft shadow, large radius) | P1 | All cards/sidebar/chips use .glass classes | IN PROGRESS | P1/1a glass.css (.glass, .glass-chip, .glass-solid, .glass-tile, .glass-callout) & Surface primitive (d9accae); /design-preview in 1d |
 | `DSN-03` | Typography: geometric light sans, thin large numerals, exact scale in design.md | P1 | Font loaded; scale tokens used | IN PROGRESS | P1/1a Urbanist (300/400/500/600) in layout.tsx, scale classes & .tnum in glass.css (d9accae); /design-preview in 1d |
-| `DSN-04` | Sidebar: search + filter button, Home/Dashboard tiles, tree with active pill and count badges, bottom icon row, navy feedback pill, avatar + bell | P1 | Matches reference image 4/6 | TODO | |
-| `DSN-05` | Top nav (logo, app name, tabs) + page header (back circle, title, filter input, Refresh, download, share, navy context pill) | P1 | Matches reference image 6 | TODO | |
+| `DSN-04` | Sidebar: search + filter button, Home/Dashboard tiles, tree with active pill and count badges, bottom icon row, navy feedback pill, avatar + bell | P1 | Matches reference image 4/6 | IN PROGRESS | P1/1b src/components/shell/sidebar.tsx + tests/unit/shell.test.tsx (cabb314); /design-preview screenshot in 1d |
+| `DSN-05` | Top nav (logo, app name, tabs) + page header (back circle, title, filter input, Refresh, download, share, navy context pill) | P1 | Matches reference image 6 | IN PROGRESS | P1/1b src/components/shell/top-nav.tsx & page-header.tsx + tests/unit/shell.test.tsx (cabb314); /design-preview screenshot in 1d |
 | `DSN-06` | Pinned-view folder cards with peeking preview sheets, '+' tile, dashed drop zone | P1 | Matches reference image 3 | TODO | |
 | `DSN-07` | Hero metric card: thin large number + 2x2 sub-stat grid | P1 | Matches reference image 1 | TODO | |
 | `DSN-08` | Filter chip row with dropdown chevrons | P1 | Matches reference image 2/3 | TODO | |
 | `DSN-09` | Hatched band chart: dark and grey dotted series, diagonal hatch fill, dashed gridlines, glass callout | P1 | Matches reference image 2 | TODO | |
 | `DSN-10` | Gauge ring card with navy delta pill | P1 | Matches reference image 6 (bottom) | TODO | |
 | `DSN-11` | Thin vertical bar chart card with glass callout | P1 | Matches reference image 5/6 | TODO | |
-| `DSN-12` | Floating view-switcher dock (grid / board / table / chart) | P1 | Matches reference image 5/6 | TODO | |
+| `DSN-12` | Floating view-switcher dock (grid / board / table / chart) | P1 | Matches reference image 5/6 | IN PROGRESS | P1/1b src/components/shell/dock.tsx + tests/unit/shell.test.tsx (cabb314); /design-preview screenshot in 1d |
 | `DSN-13` | Icon circle buttons, navy pill buttons, count badges | P1 | Matches references | IN PROGRESS | P1/1a CircleButton, NavyPill, Badge, Chip, Callout in src/components/glass/ + tests/unit/glass-primitives.test.tsx (d9accae); /design-preview in 1d |
 | `DSN-14` | Interaction states: hover, active, focus-visible, loading skeleton, empty, error | P1 | Defined for every component | IN PROGRESS | P1/1a hover/active/focus-visible & reduced-motion in glass.css + primitives (d9accae); skeleton/empty/error states in 1d |
-| `DSN-15` | Responsive: designed for >=1280px; collapses gracefully to 768px | P1 | Checked at 1440, 1280, 1024, 768 | TODO | |
+| `DSN-15` | Responsive: designed for >=1280px; collapses gracefully to 768px | P1 | Checked at 1440, 1280, 1024, 768 | IN PROGRESS | P1/1b responsive Sidebar/AppShell breakpoints in src/components/shell/sidebar.tsx & app-shell.tsx (cabb314); Playwright 1440/1280/1024/768 screenshots in 1d |
 | `DEL-01` | Deployed end-to-end prototype (intake -> dashboard), public URL | P21 | Judge opens URL and runs the pipeline | TODO | |
 | `DEL-02` | Public GitHub repo with setup docs and modular architecture | P22 | Fresh clone runs from README alone | TODO | |
 | `DEL-03` | 2-3 minute demo video: intake, graph matching, message composition, HITL review, dashboard sync | P22 | Video exists, 2:00-3:00 long | TODO | |
