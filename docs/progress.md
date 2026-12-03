@@ -61,6 +61,7 @@ Status values: `TODO`, `IN PROGRESS`, `BLOCKED`, `DONE`.
 
 ## 6. Slice log (newest first)
 
+- 2026-12-03 · P3/3b · Resumable job runner (`src/lib/jobs/*`), `/api/jobs/[id]` + `/step` + `/api/cron/jobs-tick`, DB TTL cache (`src/lib/cache.ts`), 90% monthly quota guard (`src/lib/quota.ts`), token-bucket rate limiter (`src/lib/rate-limit.ts`), unit + Postgres integration tests (`ADD-05`, `ADD-06` DONE) · pending
 - 2026-12-03 · P2/2d · Fictional .example demo seed JSONs, Zod seed-loader, scripts/seed-demo.ts, SampleBadge, SampleDataToggle, SAMPLE DATA pill, unit + Postgres integration tests, evidence/P2/sample-data-labeling-1440x900.png (ADD-02 DONE; P2 remains IN PROGRESS awaiting .env.local Supabase keys for ADD-01 live login) · f55ed0e
 - 2026-12-03 · P2/2c · Supabase Auth (@supabase/ssr), org bootstrap, session guard, glass /login + demo server action, evidence/P2/login-1440x900.png (awaiting .env.local Supabase keys for live login) · 8e9da8f
 
