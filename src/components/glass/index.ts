@@ -1,3 +1,4 @@
+export { Dock, type DockProps, type DockView } from '../shell/dock';
 export { Badge, type BadgeProps, type BadgeTone } from './badge';
 export { Callout, type CalloutProps } from './callout';
 export { Chip, type ChipProps } from './chip';
