@@ -81,8 +81,8 @@ export function IntakeWorkspace({
 
   return (
     <AppShell title="Product Intake" contextLabel="Module 1a">
-      <div className="grid grid-cols-1 gap-[var(--panel-gap)] lg:grid-cols-12">
-        <div className="lg:col-span-5">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
+        <div className="xl:col-span-5">
           <IntakeChat
             messages={messages}
             sending={sending}
@@ -90,7 +90,7 @@ export function IntakeWorkspace({
             onSend={handleSendChat}
           />
         </div>
-        <div className="space-y-[var(--panel-gap)] lg:col-span-7">
+        <div className="space-y-4 xl:col-span-7">
           <MissingFieldsCard
             completeness={record.completeness}
             missingFields={record.missingFields}
