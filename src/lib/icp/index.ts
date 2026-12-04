@@ -4,7 +4,18 @@ export {
   type IcpEvidenceItem,
   type SpecificityLevel,
 } from './confidence';
-export { updateIcpVersionAsNewVersion } from './editor';
+export { approveIcpVersion, updateIcpVersionAsNewVersion } from './editor';
+export {
+  decideExpansionSegment,
+  expansionDecisionSchema,
+  expansionKindSchema,
+  filterAcceptedExpansions,
+  generateExpansionSegments,
+  getAcceptedExpansionsForIcp,
+  listExpansionSegments,
+  type ExpansionKind,
+  type ExpansionSegmentRecord,
+} from './expansions';
 export { generateIcpVersion, listIcpVersions } from './generator';
 export {
   OFFICIAL_NAICS_CODES,

@@ -11,7 +11,7 @@
 | P2 | Database, auth, organizations, RLS, demo account, labeled seed data | IN PROGRESS | 2026-12-03 | | | Slice 2a migrations, Drizzle schema, DB client, RLS complete (e1fd7ee); 2b-2d pending |
 | P3 | Core infra: LLM adapter, jobs, live event feed (Supabase Realtime), metering hooks, quota guard, logging | DONE | 2026-12-03 | 2026-12-03 | phase-P3-done | Slices 3a–3c complete; UI-03, ADD-05, ADD-06 DONE |
 | P4 | Module 1a: Product intake (chat + structured form) | DONE | 2026-12-04 | 2026-12-04 | phase-P4-done | Slices 4a–4c complete; INT-01..INT-05 DONE; evidence/P4/intake-1440x900.png |
-| P5 | Module 1b: ICP engine, confidence scores, expansion, accept/adjust/dismiss | IN PROGRESS | 2026-12-04 | | | Slice 5a NAICS/SIC tables, confidence rubric, schemas, and versioned generator |
+| P5 | Module 1b: ICP engine, confidence scores, expansion, accept/adjust/dismiss | DONE | 2026-12-04 | 2026-12-04 | phase-P5-done | Slices 5a–5c complete; ICP-01..ICP-07 DONE; evidence/P5/icp-1440x900.png |
 | P6 | Search, scraping, RAG store (sources, chunks, embeddings, SSRF guard) | TODO | | | | |
 | P7 | Module 2a: Buyer discovery with verified citations and negative-signal filter | TODO | | | | |
 | P8 | Module 2b: Competitor discovery and landscape mapping | TODO | | | | |
@@ -61,7 +61,8 @@ Status values: `TODO`, `IN PROGRESS`, `BLOCKED`, `DONE`.
 
 ## 6. Slice log (newest first)
 
-- 2026-12-04 · P5/5b · Versioned ICP editor (`src/lib/icp/editor.ts`), `GET/POST /api/icp`, `PATCH /api/icp/[id]`, `/icp` glass UI (`ConfidenceRing`, `IcpFieldCard`, `IcpWorkspace`), unit + Postgres integration tests (`ICP-01`..`ICP-05` DONE) · pending
+- 2026-12-04 · P5/5c · ICP expansion segments (`src/lib/icp/expansions.ts`), `approveIcpVersion()` (`editor.ts`), `/api/icp/expansions/*` + `/api/icp/[id]/approve`, `<ExpansionSegmentsCard>` + Approve ICP UI, `evidence/P5/icp-1440x900.png` (`ICP-06`, `ICP-07` DONE; P5 DONE) · pending
+- 2026-12-04 · P5/5b · Versioned ICP editor (`src/lib/icp/editor.ts`), `GET/POST /api/icp`, `PATCH /api/icp/[id]`, `/icp` glass UI (`ConfidenceRing`, `IcpFieldCard`, `IcpWorkspace`), unit + Postgres integration tests (`ICP-01`..`ICP-05` DONE) · 7bffe20
 - 2026-12-04 · P5/5a · Official NAICS/SIC lookup tables (`naics.ts`, `sic.ts`), deterministic confidence rubric (`confidence.ts`), ICP Zod schemas (`schema.ts`), and versioned `generateIcpVersion()` (`generator.ts`) (`ICP-01`..`ICP-05` IN PROGRESS) · 40053ac
 - 2026-12-04 · P4/4c-fix · Verified `npm run test:integration` (13/13 across 6 files), captured `evidence/P4/intake-1440x900.png` (`Urbanist`, `hasItalic=false`), `INT-01`..`INT-05` DONE, tagged `phase-P4-done` · 43f41f6
 - 2026-12-04 · P4/4c · Polished `/intake` glass UI (starter chips, `Ctrl+Enter`, `NOT_CONFIGURED` banner), added `tests/unit/intake-sync.test.tsx` + `scripts/capture-p4-screenshots.ts` (`test:integration` blocked on Docker Desktop) · 36cf70e

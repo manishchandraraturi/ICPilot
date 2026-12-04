@@ -1,6 +1,10 @@
 import { IcpWorkspace } from '@/components/features/icp';
 import { getOptionalUser } from '@/lib/auth/session';
-import { listIcpVersions } from '@/lib/icp';
+import {
+  listExpansionSegments,
+  listIcpVersions,
+  type ExpansionSegmentRecord,
+} from '@/lib/icp';
 import { getOrCreateActiveIntake } from '@/lib/intake';
 
 export default async function IcpPage() {
@@ -10,14 +14,20 @@ export default async function IcpPage() {
     if (intakeRes.ok) {
       const versionsRes = await listIcpVersions(user.orgId, intakeRes.value.productId);
       const versions = versionsRes.ok ? versionsRes.value : [];
+      let expansions: ExpansionSegmentRecord[] = [];
+      if (versions[0]) {
+        const expRes = await listExpansionSegments(user.orgId, versions[0].id);
+        if (expRes.ok) expansions = expRes.value;
+      }
       return (
         <IcpWorkspace
           initialVersions={versions}
+          initialExpansions={expansions}
           completeness={intakeRes.value.completeness}
         />
       );
     }
   }
 
-  return <IcpWorkspace initialVersions={[]} completeness={0} />;
+  return <IcpWorkspace initialVersions={[]} initialExpansions={[]} completeness={0} />;
 }

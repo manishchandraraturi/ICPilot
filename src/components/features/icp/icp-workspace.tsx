@@ -3,19 +3,27 @@
 import { useState } from 'react';
 import { Badge, NavyPill, Surface } from '@/components/glass';
 import { AppShell } from '@/components/shell/app-shell';
+import type { ExpansionKind, ExpansionSegmentRecord } from '@/lib/icp/expansions';
 import { OFFICIAL_NAICS_CODES } from '@/lib/icp/naics';
 import type { IcpFields, IcpVersionRecord } from '@/lib/icp/schema';
 import { OFFICIAL_SIC_CODES } from '@/lib/icp/sic';
 import { ICP_GENERATION_MIN_COMPLETENESS } from '@/lib/intake/schema';
+import { ExpansionSegmentsCard } from './expansion-segments-card';
 import { IcpFieldCard } from './icp-field-card';
 
 export interface IcpWorkspaceProps {
   initialVersions: IcpVersionRecord[];
+  initialExpansions?: ExpansionSegmentRecord[];
   completeness: number;
 }
 
-export function IcpWorkspace({ initialVersions, completeness }: IcpWorkspaceProps) {
+export function IcpWorkspace({
+  initialVersions,
+  initialExpansions = [],
+  completeness,
+}: IcpWorkspaceProps) {
   const [versions, setVersions] = useState<IcpVersionRecord[]>(initialVersions);
+  const [expansions, setExpansions] = useState<ExpansionSegmentRecord[]>(initialExpansions);
   const [selectedId, setSelectedId] = useState<string>(initialVersions[0]?.id ?? '');
   const [busy, setBusy] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -124,6 +132,44 @@ export function IcpWorkspace({ initialVersions, completeness }: IcpWorkspaceProp
             <NavyPill type="button" disabled={!canGenerate || busy} onClick={handleGenerate}>
               {busy ? 'Working...' : 'Generate ICP'}
             </NavyPill>
+            {selected ? (
+              <NavyPill
+                type="button"
+                disabled={busy || selected.status === 'approved'}
+                onClick={async () => {
+                  setBusy(true);
+                  setErrorMessage(null);
+                  try {
+                    const res = await fetch(`/api/icp/${selected.id}/approve`, {
+                      method: 'POST',
+                      credentials: 'include',
+                    });
+                    const json = (await res.json()) as {
+                      ok: boolean;
+                      data?: IcpVersionRecord;
+                      error?: { message: string };
+                    };
+                    if (!res.ok || !json.ok || !json.data) {
+                      setErrorMessage(json.error?.message ?? 'Failed to approve ICP');
+                      return;
+                    }
+                    setVersions((prev) =>
+                      prev.map((v) =>
+                        v.id === json.data!.id
+                          ? json.data!
+                          : v.status === 'approved'
+                            ? { ...v, status: 'archived' }
+                            : v,
+                      ),
+                    );
+                  } finally {
+                    setBusy(false);
+                  }
+                }}
+              >
+                {selected.status === 'approved' ? 'Approved ✓' : 'Approve ICP'}
+              </NavyPill>
+            ) : null}
           </div>
         </Surface>
 
@@ -291,13 +337,66 @@ export function IcpWorkspace({ initialVersions, completeness }: IcpWorkspaceProp
           </div>
         )}
 
-        <Surface variant="card" className="p-[var(--s-4)]">
-          <h3 className="type-card-title">Expansion Segments (Slice P5/5c)</h3>
-          <p className="mt-1 type-sublabel">
-            Adjacent expansion segments, Accept/Adjust/Dismiss actions, and ICP approval arrive in
-            Slice P5/5c.
-          </p>
-        </Surface>
+        <ExpansionSegmentsCard
+          icpVersionId={selected?.id ?? null}
+          expansions={expansions}
+          busy={busy}
+          onGenerate={async () => {
+            if (!selected) return;
+            setBusy(true);
+            setErrorMessage(null);
+            try {
+              const res = await fetch('/api/icp/expansions', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({ icpVersionId: selected.id }),
+              });
+              const json = (await res.json()) as {
+                ok: boolean;
+                data?: ExpansionSegmentRecord[];
+                error?: { code: string; message: string };
+              };
+              if (!res.ok || !json.ok || !json.data) {
+                setErrorMessage(
+                  json.error
+                    ? `${json.error.code}: ${json.error.message}`
+                    : 'Failed to generate expansions',
+                );
+                return;
+              }
+              setExpansions(json.data);
+            } finally {
+              setBusy(false);
+            }
+          }}
+          onDecide={async (expansionId, action, patch) => {
+            setBusy(true);
+            setErrorMessage(null);
+            try {
+              const res = await fetch(`/api/icp/expansions/${expansionId}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({ action, patch }),
+              });
+              const json = (await res.json()) as {
+                ok: boolean;
+                data?: ExpansionSegmentRecord;
+                error?: { message: string };
+              };
+              if (!res.ok || !json.ok || !json.data) {
+                setErrorMessage(json.error?.message ?? 'Failed to update expansion');
+                return;
+              }
+              setExpansions((prev) =>
+                prev.map((e) => (e.id === json.data!.id ? json.data! : e)),
+              );
+            } finally {
+              setBusy(false);
+            }
+          }}
+        />
       </div>
     </AppShell>
   );

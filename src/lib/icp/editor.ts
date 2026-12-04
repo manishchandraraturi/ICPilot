@@ -113,3 +113,70 @@ export async function updateIcpVersionAsNewVersion(args: {
     createdAt: (inserted.createdAt ?? new Date()).toISOString(),
   });
 }
+
+export async function approveIcpVersion(args: {
+  orgId: string;
+  icpVersionId: string;
+  userId: string;
+}): Promise<Result<IcpVersionRecord, AppError>> {
+  const db = getDb();
+  const result = await db.transaction(async (tx) => {
+    const [target] = await tx
+      .select()
+      .from(icpVersions)
+      .where(and(eq(icpVersions.id, args.icpVersionId), eq(icpVersions.orgId, args.orgId)))
+      .limit(1);
+
+    if (!target) {
+      return err(new AppError('NOT_FOUND', 'ICP version not found'));
+    }
+
+    await tx
+      .update(icpVersions)
+      .set({ status: 'archived' })
+      .where(
+        and(
+          eq(icpVersions.orgId, args.orgId),
+          eq(icpVersions.productId, target.productId),
+          eq(icpVersions.status, 'approved'),
+        ),
+      );
+
+    const [approved] = await tx
+      .update(icpVersions)
+      .set({
+        status: 'approved',
+        approvedBy: args.userId,
+        approvedAt: new Date(),
+      })
+      .where(and(eq(icpVersions.id, args.icpVersionId), eq(icpVersions.orgId, args.orgId)))
+      .returning();
+
+    if (!approved) {
+      return err(new AppError('INTERNAL', 'Failed to approve ICP version'));
+    }
+
+    return ok({
+      id: approved.id,
+      orgId: approved.orgId,
+      productId: approved.productId,
+      version: approved.version,
+      status: approved.status as 'draft' | 'approved' | 'archived',
+      fields: approved.fields as IcpFields,
+      approvedAt: approved.approvedAt ? approved.approvedAt.toISOString() : null,
+      createdAt: (approved.createdAt ?? new Date()).toISOString(),
+    });
+  });
+
+  if (result.ok) {
+    await emitAgentEvent({
+      orgId: args.orgId,
+      runId: result.value.id,
+      type: 'validate',
+      message: `Approved ICP v${result.value.version}`,
+      data: { productId: result.value.productId, version: result.value.version },
+    });
+  }
+
+  return result;
+}
