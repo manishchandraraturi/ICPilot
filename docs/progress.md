@@ -13,7 +13,7 @@
 | P4 | Module 1a: Product intake (chat + structured form) | DONE | 2026-12-04 | 2026-12-04 | phase-P4-done | Slices 4a–4c complete; INT-01..INT-05 DONE; evidence/P4/intake-1440x900.png |
 | P5 | Module 1b: ICP engine, confidence scores, expansion, accept/adjust/dismiss | DONE | 2026-12-04 | 2026-12-04 | phase-P5-done | Slices 5a–5c complete; ICP-01..ICP-07 DONE; evidence/P5/icp-1440x900.png |
 | P6 | Search, scraping, RAG store (sources, chunks, embeddings, SSRF guard) | DONE | 2026-12-04 | 2026-12-04 | phase-P6-done | Slices 6a–6c complete; DIS-02 DONE; optional Playwright worker deferred (D6) |
-| P7 | Module 2a: Buyer discovery with verified citations and negative-signal filter | TODO | | | | |
+| P7 | Module 2a: Buyer discovery with verified citations and negative-signal filter | IN PROGRESS | 2026-12-04 | | | Slice 7a discovery query planner, candidate schema, and untrusted-chunk extractor |
 | P8 | Module 2b: Competitor discovery and landscape mapping | TODO | | | | |
 | P9 | Module 3a: Knowledge graph (Neo4j schema, sync, graph view, warm-intro paths) | TODO | | | | |
 | P10 | Module 3b: Signal ingestion, graph reasoning queries, Fit & Intent scoring | TODO | | | | |
@@ -63,7 +63,8 @@ Status values: `TODO`, `IN PROGRESS`, `BLOCKED`, `DONE`.
 
 ## 6. Slice log (newest first)
 
-- 2026-12-04 · P6/6c · RAG text chunker (`chunker.ts`), 768-dim `pgvector` indexing & cosine retrieval (`store.ts`, `retrieve.ts`), prompt-injection defense test, `DIS-02` DONE, tagged `phase-P6-done` · pending
+- 2026-12-04 · P7/7a · Discovery query planner (`query-planner.ts`), candidate schema (`schema.ts`, no LLM `verified` flag), and untrusted-chunk extractor (`extractor.ts`) (`DIS-01`, `DIS-03`, `DIS-04` IN PROGRESS) · pending
+- 2026-12-04 · P6/6c · RAG text chunker (`chunker.ts`), 768-dim `pgvector` indexing & cosine retrieval (`store.ts`, `retrieve.ts`), prompt-injection defense test, `DIS-02` DONE, tagged `phase-P6-done` · 95ab6aa
 - 2026-12-04 · P6/6b · Safe Readability web scraper (`src/lib/scrape/*`), SSRF IP/port/LinkedIn/redirect guard, `robots.txt` checker, source typing, `ingestPublicUrl()` (`sources` store), unit + Postgres integration tests (`DIS-02` IN PROGRESS) · 956f841
 - 2026-12-04 · P6/6a · Tavily + Serper `SearchProvider` adapters (`src/lib/search/*`), `executeWebSearch` with `api_cache` + `provider_quota`, unit + Postgres integration tests (`DIS-02` IN PROGRESS) · 8d1df8d
 - 2026-12-04 · P5/5c · ICP expansion segments (`src/lib/icp/expansions.ts`), `approveIcpVersion()` (`editor.ts`), `/api/icp/expansions/*` + `/api/icp/[id]/approve`, `<ExpansionSegmentsCard>` + Approve ICP UI, `evidence/P5/icp-1440x900.png` (`ICP-06`, `ICP-07` DONE; P5 DONE) · 6098201
