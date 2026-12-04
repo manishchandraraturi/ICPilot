@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Badge, NavyPill, Surface } from '@/components/glass';
 import { AppShell } from '@/components/shell/app-shell';
-import type { ExpansionKind, ExpansionSegmentRecord } from '@/lib/icp/expansions';
+import type { ExpansionSegmentRecord } from '@/lib/icp/expansions';
 import { OFFICIAL_NAICS_CODES } from '@/lib/icp/naics';
 import type { IcpFields, IcpVersionRecord } from '@/lib/icp/schema';
 import { OFFICIAL_SIC_CODES } from '@/lib/icp/sic';
