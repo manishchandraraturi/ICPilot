@@ -63,7 +63,8 @@ Status values: `TODO`, `IN PROGRESS`, `BLOCKED`, `DONE`.
 
 ## 6. Slice log (newest first)
 
-- 2026-12-04 · P6/6a · Tavily + Serper `SearchProvider` adapters (`src/lib/search/*`), `executeWebSearch` with `api_cache` + `provider_quota`, unit + Postgres integration tests (`DIS-02` IN PROGRESS) · pending
+- 2026-12-04 · P6/6b · Safe Readability web scraper (`src/lib/scrape/*`), SSRF IP/port/LinkedIn/redirect guard, `robots.txt` checker, source typing, `ingestPublicUrl()` (`sources` store), unit + Postgres integration tests (`DIS-02` IN PROGRESS) · pending
+- 2026-12-04 · P6/6a · Tavily + Serper `SearchProvider` adapters (`src/lib/search/*`), `executeWebSearch` with `api_cache` + `provider_quota`, unit + Postgres integration tests (`DIS-02` IN PROGRESS) · 8d1df8d
 - 2026-12-04 · P5/5c · ICP expansion segments (`src/lib/icp/expansions.ts`), `approveIcpVersion()` (`editor.ts`), `/api/icp/expansions/*` + `/api/icp/[id]/approve`, `<ExpansionSegmentsCard>` + Approve ICP UI, `evidence/P5/icp-1440x900.png` (`ICP-06`, `ICP-07` DONE; P5 DONE) · 6098201
 - 2026-12-04 · P5/5b · Versioned ICP editor (`src/lib/icp/editor.ts`), `GET/POST /api/icp`, `PATCH /api/icp/[id]`, `/icp` glass UI (`ConfidenceRing`, `IcpFieldCard`, `IcpWorkspace`), unit + Postgres integration tests (`ICP-01`..`ICP-05` DONE) · 7bffe20
 - 2026-12-04 · P5/5a · Official NAICS/SIC lookup tables (`naics.ts`, `sic.ts`), deterministic confidence rubric (`confidence.ts`), ICP Zod schemas (`schema.ts`), and versioned `generateIcpVersion()` (`generator.ts`) (`ICP-01`..`ICP-05` IN PROGRESS) · 40053ac
