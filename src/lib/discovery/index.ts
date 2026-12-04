@@ -35,6 +35,16 @@ export {
   type PersistCandidateArgs,
   type PersistCandidateResult,
 } from './persist';
+export {
+  getLeadDetailForOrg,
+  listLeadsForOrg,
+  startDiscoveryRun,
+  updateLeadStageByRep,
+  type LeadCitationSummary,
+  type LeadDetailRecord,
+  type LeadListItem,
+  type LeadStage,
+} from './leads-query';
 export { planDiscoveryQueries } from './query-planner';
 export {
   DEFAULT_DISCOVERY_BUDGET,

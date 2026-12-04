@@ -83,17 +83,7 @@ export function IntakeChat({
         ) : (
           messages.map((msg) => {
             const isUser = msg.role === 'user';
-            const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
-    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-      e.preventDefault();
-      const trimmed = draft.trim();
-      if (!trimmed || sending) return;
-      setDraft('');
-      void onSend(trimmed);
-    }
-  };
-
-  return (
+            return (
               <div
                 key={msg.id}
                 className={
