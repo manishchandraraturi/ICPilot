@@ -14,6 +14,27 @@ export {
   type VerifiedLeadCitation,
 } from './citation-verifier';
 export { extractCandidatesFromChunks } from './extractor';
+export {
+  DISCOVERY_JOB_TYPE,
+  createDiscoveryStepHandler,
+  discoveryJobParamsSchema,
+  type DiscoveryJobDeps,
+} from './job-handler';
+export {
+  evaluateNegativeSignals,
+  type NegativeSignalContext,
+  type NegativeSignalVerdict,
+} from './negative-signals';
+export {
+  cosineSimilarity,
+  matchPersonToIcpPersonas,
+  type PersonaMatchResult,
+} from './persona-match';
+export {
+  persistVerifiedDiscoveryCandidate,
+  type PersistCandidateArgs,
+  type PersistCandidateResult,
+} from './persist';
 export { planDiscoveryQueries } from './query-planner';
 export {
   DEFAULT_DISCOVERY_BUDGET,
