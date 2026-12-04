@@ -3,6 +3,8 @@ import {
   EMPTY_INTAKE_DATA,
   computeIntakeCompleteness,
   getOrCreateActiveIntake,
+  listIntakeMessages,
+  type IntakeMessageRecord,
   type IntakeRecord,
 } from '@/lib/intake';
 import { IntakeWorkspace } from './intake-workspace';
@@ -12,7 +14,9 @@ export default async function IntakePage() {
   if (user) {
     const res = await getOrCreateActiveIntake(user.orgId);
     if (res.ok) {
-      return <IntakeWorkspace initialRecord={res.value} />;
+      const msgRes = await listIntakeMessages(user.orgId, res.value.intakeId);
+      const messages: IntakeMessageRecord[] = msgRes.ok ? msgRes.value : [];
+      return <IntakeWorkspace initialRecord={res.value} initialMessages={messages} />;
     }
   }
 
@@ -28,5 +32,5 @@ export default async function IntakePage() {
     updatedAt: new Date().toISOString(),
   };
 
-  return <IntakeWorkspace initialRecord={fallbackRecord} />;
+  return <IntakeWorkspace initialRecord={fallbackRecord} initialMessages={[]} />;
 }

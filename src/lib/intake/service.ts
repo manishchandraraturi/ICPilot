@@ -1,6 +1,6 @@
-import { and, desc, eq } from 'drizzle-orm';
+import { and, asc, desc, eq } from 'drizzle-orm';
 import { getDb } from '@/lib/db/client';
-import { intake, products } from '@/lib/db/schema/intake-icp';
+import { intake, intakeMessages, products } from '@/lib/db/schema/intake-icp';
 import { AppError } from '@/lib/errors';
 import { err, ok, type Result } from '@/lib/result';
 import {
@@ -137,4 +137,61 @@ export async function saveIntakeForm(args: {
 
     return ok(buildRecord(updatedProduct, updatedIntake, parsed.data));
   });
+}
+
+export interface IntakeMessageRecord {
+  id: string;
+  orgId: string;
+  intakeId: string;
+  role: 'user' | 'assistant' | 'system';
+  content: string;
+  createdAt: string;
+}
+
+function toMessageRecord(row: typeof intakeMessages.$inferSelect): IntakeMessageRecord {
+  return {
+    id: row.id,
+    orgId: row.orgId,
+    intakeId: row.intakeId,
+    role: row.role as 'user' | 'assistant' | 'system',
+    content: row.content,
+    createdAt: (row.createdAt ?? new Date()).toISOString(),
+  };
+}
+
+export async function listIntakeMessages(
+  orgId: string,
+  intakeId: string,
+): Promise<Result<IntakeMessageRecord[], AppError>> {
+  const db = getDb();
+  const rows = await db
+    .select()
+    .from(intakeMessages)
+    .where(and(eq(intakeMessages.orgId, orgId), eq(intakeMessages.intakeId, intakeId)))
+    .orderBy(asc(intakeMessages.createdAt));
+
+  return ok(rows.map(toMessageRecord));
+}
+
+export async function appendIntakeMessage(args: {
+  orgId: string;
+  intakeId: string;
+  role: 'user' | 'assistant' | 'system';
+  content: string;
+}): Promise<Result<IntakeMessageRecord, AppError>> {
+  const db = getDb();
+  const [row] = await db
+    .insert(intakeMessages)
+    .values({
+      orgId: args.orgId,
+      intakeId: args.intakeId,
+      role: args.role,
+      content: args.content,
+    })
+    .returning();
+
+  if (!row) {
+    return err(new AppError('INTERNAL', 'Failed to append intake message'));
+  }
+  return ok(toMessageRecord(row));
 }

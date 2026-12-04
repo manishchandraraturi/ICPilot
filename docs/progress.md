@@ -61,7 +61,8 @@ Status values: `TODO`, `IN PROGRESS`, `BLOCKED`, `DONE`.
 
 ## 6. Slice log (newest first)
 
-- 2026-12-04 · P4/4a · Intake Zod schema (`src/lib/intake/schema.ts`), `computeIntakeCompleteness`, `getOrCreateActiveIntake`/`saveIntakeForm` (`src/lib/intake/service.ts`), `GET/PUT /api/intake`, `/intake` structured form + `<MissingFieldsCard>` (`INT-01`..`INT-05` IN PROGRESS) · pending
+- 2026-12-04 · P4/4b · Conversational intake chat (`src/lib/intake/chat.ts`, `merge.ts`, `POST /api/intake/chat`), `intake_messages` persistence, `<IntakeChat>` + live chat-form sync (`INT-01`..`INT-05` IN PROGRESS) · pending
+- 2026-12-04 · P4/4a · Intake Zod schema (`src/lib/intake/schema.ts`), `computeIntakeCompleteness`, `getOrCreateActiveIntake`/`saveIntakeForm` (`src/lib/intake/service.ts`), `GET/PUT /api/intake`, `/intake` structured form + `<MissingFieldsCard>` (`INT-01`..`INT-05` IN PROGRESS) · fbe7a25
 - 2026-12-03 · P3/3c · Canonical `agent_events` emitter (`src/lib/events/emit.ts`), `GET /api/events`, `useAgentEvents` (Supabase Realtime + 2s polling fallback), `AgentDrawer` live wiring, `meter()` + `assertCredits()` (`src/lib/billing/meter.ts`), `/settings` + `POST /api/settings/test-run`, `evidence/P3/settings-agent-drawer-1440x900.png` (`UI-03` DONE; P3 DONE) · pending
 - 2026-12-03 · P3/3b · Resumable job runner (`src/lib/jobs/*`), `/api/jobs/[id]` + `/step` + `/api/cron/jobs-tick`, DB TTL cache (`src/lib/cache.ts`), 90% monthly quota guard (`src/lib/quota.ts`), token-bucket rate limiter (`src/lib/rate-limit.ts`), unit + Postgres integration tests (`ADD-05`, `ADD-06` DONE) · bbd7e02
 - 2026-12-03 · P2/2d · Fictional .example demo seed JSONs, Zod seed-loader, scripts/seed-demo.ts, SampleBadge, SampleDataToggle, SAMPLE DATA pill, unit + Postgres integration tests, evidence/P2/sample-data-labeling-1440x900.png (ADD-02 DONE; P2 remains IN PROGRESS awaiting .env.local Supabase keys for ADD-01 live login) · f55ed0e

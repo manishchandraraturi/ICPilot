@@ -8,7 +8,7 @@ Total requirements: **89**
 
 | ID | Requirement | Phase | Verify | Status | Evidence |
 |---|---|---|---|---|---|
-| `INT-01` | Interactive plain-language chat interface for product intake | P4 | Chat UI works; messages stored; agent asks follow-up questions | IN PROGRESS | `/intake` workspace shell (`src/app/(app)/intake/intake-workspace.tsx`); chat endpoint pending Slice 4b |
+| `INT-01` | Interactive plain-language chat interface for product intake | P4 | Chat UI works; messages stored; agent asks follow-up questions | IN PROGRESS | `src/lib/intake/chat.ts`, `src/app/api/intake/chat/route.ts`, `src/components/features/intake/intake-chat.tsx`, `tests/unit/intake-chat.test.tsx` |
 | `INT-02` | Structured form interface for product intake (same data as chat) | P4 | Form and chat edit the same intake record | IN PROGRESS | `src/components/features/intake/intake-form.tsx`, `GET/PUT /api/intake`, `tests/unit/intake-schema.test.tsx` |
 | `INT-03` | Extract core product features, capabilities, technical constraints | P4 | Structured intake JSON has features[], capabilities[], constraints[] | IN PROGRESS | `src/lib/intake/schema.ts` (`intakeDataSchema`), `tests/unit/intake-schema.test.tsx` |
 | `INT-04` | Extract existing customer profiles and reference wins | P4 | Intake JSON has reference_customers[] with outcome text | IN PROGRESS | `src/lib/intake/schema.ts` (`referenceCustomerSchema`), `src/components/features/intake/intake-form.tsx` |

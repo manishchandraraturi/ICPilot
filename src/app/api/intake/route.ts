@@ -3,7 +3,12 @@ import { requireUser } from '@/lib/auth/session';
 import { AppError } from '@/lib/errors';
 import { emitAgentEvent } from '@/lib/events';
 import { jsonError, resultToResponse } from '@/lib/http/api-response';
-import { getOrCreateActiveIntake, intakeDataSchema, saveIntakeForm } from '@/lib/intake';
+import {
+  getOrCreateActiveIntake,
+  intakeDataSchema,
+  listIntakeMessages,
+  saveIntakeForm,
+} from '@/lib/intake';
 
 const putBodySchema = z
   .object({
@@ -17,7 +22,15 @@ export async function GET() {
   if (!auth.ok) return jsonError(auth.error);
 
   const res = await getOrCreateActiveIntake(auth.value.orgId);
-  return resultToResponse(res);
+  if (!res.ok) return jsonError(res.error);
+
+  const msgRes = await listIntakeMessages(auth.value.orgId, res.value.intakeId);
+  if (!msgRes.ok) return jsonError(msgRes.error);
+
+  return resultToResponse({
+    ok: true,
+    value: { ...res.value, messages: msgRes.value },
+  });
 }
 
 export async function PUT(req: Request) {

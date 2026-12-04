@@ -1,3 +1,9 @@
+export { runIntakeChatTurn } from './chat';
+export {
+  intakeChatTurnOutputSchema,
+  mergeIntakeData,
+  type IntakeChatTurnOutput,
+} from './merge';
 export {
   EMPTY_INTAKE_DATA,
   ICP_GENERATION_MIN_COMPLETENESS,
@@ -10,4 +16,11 @@ export {
   type IntakePricing,
   type ReferenceCustomer,
 } from './schema';
-export { getOrCreateActiveIntake, saveIntakeForm, type IntakeRecord } from './service';
+export {
+  appendIntakeMessage,
+  getOrCreateActiveIntake,
+  listIntakeMessages,
+  saveIntakeForm,
+  type IntakeMessageRecord,
+  type IntakeRecord,
+} from './service';
