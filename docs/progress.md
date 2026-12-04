@@ -63,7 +63,8 @@ Status values: `TODO`, `IN PROGRESS`, `BLOCKED`, `DONE`.
 
 ## 6. Slice log (newest first)
 
-- 2026-12-04 · P7/7a · Discovery query planner (`query-planner.ts`), candidate schema (`schema.ts`, no LLM `verified` flag), and untrusted-chunk extractor (`extractor.ts`) (`DIS-01`, `DIS-03`, `DIS-04` IN PROGRESS) · pending
+- 2026-12-04 · P7/7b · Pure-code `CitationVerifier` (`citation-text.ts`, `citation-verifier.ts`: normalized exact + `>= 0.90` sliding-window token-set + company/title grounding) (`DIS-03`, `DIS-04` IN PROGRESS) · pending
+- 2026-12-04 · P7/7a · Discovery query planner (`query-planner.ts`), candidate schema (`schema.ts`, no LLM `verified` flag), and untrusted-chunk extractor (`extractor.ts`) (`DIS-01`, `DIS-03`, `DIS-04` IN PROGRESS) · 765da59
 - 2026-12-04 · P6/6c · RAG text chunker (`chunker.ts`), 768-dim `pgvector` indexing & cosine retrieval (`store.ts`, `retrieve.ts`), prompt-injection defense test, `DIS-02` DONE, tagged `phase-P6-done` · 95ab6aa
 - 2026-12-04 · P6/6b · Safe Readability web scraper (`src/lib/scrape/*`), SSRF IP/port/LinkedIn/redirect guard, `robots.txt` checker, source typing, `ingestPublicUrl()` (`sources` store), unit + Postgres integration tests (`DIS-02` IN PROGRESS) · 956f841
 - 2026-12-04 · P6/6a · Tavily + Serper `SearchProvider` adapters (`src/lib/search/*`), `executeWebSearch` with `api_cache` + `provider_quota`, unit + Postgres integration tests (`DIS-02` IN PROGRESS) · 8d1df8d

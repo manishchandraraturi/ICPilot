@@ -1,3 +1,18 @@
+export {
+  bestWindowTokenSimilarity,
+  normaliseCitationText,
+  quoteMentionsCompany,
+  quoteMentionsTitle,
+  tokenSetSimilarity,
+} from './citation-text';
+export {
+  verifyCandidateCitations,
+  verifyCitation,
+  type CandidateVerificationOutcome,
+  type SourceLookupEntry,
+  type VerifiedCitationResult,
+  type VerifiedLeadCitation,
+} from './citation-verifier';
 export { extractCandidatesFromChunks } from './extractor';
 export { planDiscoveryQueries } from './query-planner';
 export {
