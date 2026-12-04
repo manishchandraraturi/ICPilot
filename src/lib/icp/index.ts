@@ -4,6 +4,7 @@ export {
   type IcpEvidenceItem,
   type SpecificityLevel,
 } from './confidence';
+export { updateIcpVersionAsNewVersion } from './editor';
 export { generateIcpVersion, listIcpVersions } from './generator';
 export {
   OFFICIAL_NAICS_CODES,
