@@ -8,11 +8,11 @@ Total requirements: **89**
 
 | ID | Requirement | Phase | Verify | Status | Evidence |
 |---|---|---|---|---|---|
-| `INT-01` | Interactive plain-language chat interface for product intake | P4 | Chat UI works; messages stored; agent asks follow-up questions | TODO | |
-| `INT-02` | Structured form interface for product intake (same data as chat) | P4 | Form and chat edit the same intake record | TODO | |
-| `INT-03` | Extract core product features, capabilities, technical constraints | P4 | Structured intake JSON has features[], capabilities[], constraints[] | TODO | |
-| `INT-04` | Extract existing customer profiles and reference wins | P4 | Intake JSON has reference_customers[] with outcome text | TODO | |
-| `INT-05` | Extract pricing frameworks, contract values, monetization models | P4 | Intake JSON has pricing{model, tiers[], acv_range} | TODO | |
+| `INT-01` | Interactive plain-language chat interface for product intake | P4 | Chat UI works; messages stored; agent asks follow-up questions | IN PROGRESS | `/intake` workspace shell (`src/app/(app)/intake/intake-workspace.tsx`); chat endpoint pending Slice 4b |
+| `INT-02` | Structured form interface for product intake (same data as chat) | P4 | Form and chat edit the same intake record | IN PROGRESS | `src/components/features/intake/intake-form.tsx`, `GET/PUT /api/intake`, `tests/unit/intake-schema.test.tsx` |
+| `INT-03` | Extract core product features, capabilities, technical constraints | P4 | Structured intake JSON has features[], capabilities[], constraints[] | IN PROGRESS | `src/lib/intake/schema.ts` (`intakeDataSchema`), `tests/unit/intake-schema.test.tsx` |
+| `INT-04` | Extract existing customer profiles and reference wins | P4 | Intake JSON has reference_customers[] with outcome text | IN PROGRESS | `src/lib/intake/schema.ts` (`referenceCustomerSchema`), `src/components/features/intake/intake-form.tsx` |
+| `INT-05` | Extract pricing frameworks, contract values, monetization models | P4 | Intake JSON has pricing{model, tiers[], acv_range} | IN PROGRESS | `src/lib/intake/schema.ts` (`intakePricingSchema`), `tests/unit/intake-schema.test.tsx` |
 | `ICP-01` | ICP: target industries and vertical classifications aligned to NAICS/SIC codes | P5 | ICP has industries[] each with naics_code and sic_code | TODO | |
 | `ICP-02` | ICP: company size thresholds (headcount tiers and revenue bands) | P5 | ICP has headcount_tiers[] and revenue_bands[] | TODO | |
 | `ICP-03` | ICP: buyer personas, functional titles, seniority levels | P5 | ICP has personas[] with titles[] and seniority | TODO | |

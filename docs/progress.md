@@ -10,7 +10,7 @@
 | P1 | Design system + app shell (exact glass UI from reference images) | DONE | 2026-12-02 | 2026-12-03 | ea80254 / phase-P1-done | Slices 1a–1d complete; /design-preview screenshots verified |
 | P2 | Database, auth, organizations, RLS, demo account, labeled seed data | IN PROGRESS | 2026-12-03 | | | Slice 2a migrations, Drizzle schema, DB client, RLS complete (e1fd7ee); 2b-2d pending |
 | P3 | Core infra: LLM adapter, jobs, live event feed (Supabase Realtime), metering hooks, quota guard, logging | DONE | 2026-12-03 | 2026-12-03 | phase-P3-done | Slices 3a–3c complete; UI-03, ADD-05, ADD-06 DONE |
-| P4 | Module 1a: Product intake (chat + structured form) | TODO | | | | |
+| P4 | Module 1a: Product intake (chat + structured form) | IN PROGRESS | 2026-12-04 | | | Slice 4a intake Zod schema, completeness logic, GET/PUT /api/intake, and structured form UI |
 | P5 | Module 1b: ICP engine, confidence scores, expansion, accept/adjust/dismiss | TODO | | | | |
 | P6 | Search, scraping, RAG store (sources, chunks, embeddings, SSRF guard) | TODO | | | | |
 | P7 | Module 2a: Buyer discovery with verified citations and negative-signal filter | TODO | | | | |
@@ -61,6 +61,7 @@ Status values: `TODO`, `IN PROGRESS`, `BLOCKED`, `DONE`.
 
 ## 6. Slice log (newest first)
 
+- 2026-12-04 · P4/4a · Intake Zod schema (`src/lib/intake/schema.ts`), `computeIntakeCompleteness`, `getOrCreateActiveIntake`/`saveIntakeForm` (`src/lib/intake/service.ts`), `GET/PUT /api/intake`, `/intake` structured form + `<MissingFieldsCard>` (`INT-01`..`INT-05` IN PROGRESS) · pending
 - 2026-12-03 · P3/3c · Canonical `agent_events` emitter (`src/lib/events/emit.ts`), `GET /api/events`, `useAgentEvents` (Supabase Realtime + 2s polling fallback), `AgentDrawer` live wiring, `meter()` + `assertCredits()` (`src/lib/billing/meter.ts`), `/settings` + `POST /api/settings/test-run`, `evidence/P3/settings-agent-drawer-1440x900.png` (`UI-03` DONE; P3 DONE) · pending
 - 2026-12-03 · P3/3b · Resumable job runner (`src/lib/jobs/*`), `/api/jobs/[id]` + `/step` + `/api/cron/jobs-tick`, DB TTL cache (`src/lib/cache.ts`), 90% monthly quota guard (`src/lib/quota.ts`), token-bucket rate limiter (`src/lib/rate-limit.ts`), unit + Postgres integration tests (`ADD-05`, `ADD-06` DONE) · bbd7e02
 - 2026-12-03 · P2/2d · Fictional .example demo seed JSONs, Zod seed-loader, scripts/seed-demo.ts, SampleBadge, SampleDataToggle, SAMPLE DATA pill, unit + Postgres integration tests, evidence/P2/sample-data-labeling-1440x900.png (ADD-02 DONE; P2 remains IN PROGRESS awaiting .env.local Supabase keys for ADD-01 live login) · f55ed0e
