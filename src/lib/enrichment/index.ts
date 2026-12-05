@@ -26,3 +26,9 @@ export {
   type WaterfallFieldOutcome,
 } from './waterfall';
 export { enrichLeadById } from './service';
+export {
+  enrichLeadsBatch,
+  listEnrichmentOverviewForOrg,
+  type LeadEnrichmentRow,
+  type LeadFieldEnrichmentSnapshot,
+} from './query';
