@@ -35,7 +35,7 @@
     "lucide-react": "^1.84.0",
     "neo4j-driver": "^6.3.2",
     "next": "^16.4.6",
-    "nodemailer": "^10.6.1",
+    "nodemailer": "^10.6.3",
     "pg": "^8.23.1",
     "pino": "^10.4.0",
     "react": "^19.3.1",
