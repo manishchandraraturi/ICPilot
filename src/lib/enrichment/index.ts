@@ -1,8 +1,12 @@
 export {
+  ENRICHMENT_PROVIDER_NAMES,
+  normalizeLinkedinProfileUrl,
+  splitPersonName,
+  type EnrichmentField,
+  type EnrichmentInput,
   type EnrichmentProvider,
   type EnrichmentProviderName,
-  type EnrichmentRequest,
-  type EnrichmentResult,
+  type EnrichmentProviderResult,
   type EnrichmentStatus,
 } from './types';
 export { createHunterProvider } from './hunter';

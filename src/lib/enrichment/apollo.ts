@@ -1,86 +1,160 @@
 import { z } from 'zod';
 import { getServerEnv } from '@/lib/env';
-import { AppError } from '@/lib/errors';
-import { err, ok, type Result } from '@/lib/result';
-import type { EnrichmentProvider, EnrichmentRequest, EnrichmentResult } from './types';
+import {
+  normalizeLinkedinProfileUrl,
+  splitPersonName,
+  type EnrichmentField,
+  type EnrichmentInput,
+  type EnrichmentProvider,
+  type EnrichmentProviderResult,
+} from './types';
 
-const ApolloResponseSchema = z.object({
-  person: z
-    .object({
-      email: z.string().email().nullable().optional(),
-      email_status: z.string().nullable().optional(),
-      linkedin_url: z.string().url().nullable().optional(),
-      title: z.string().nullable().optional(),
-      organization: z
-        .object({
-          primary_domain: z.string().nullable().optional(),
-          city: z.string().nullable().optional(),
-          country: z.string().nullable().optional(),
-        })
-        .nullable()
-        .optional(),
-    })
-    .nullable()
-    .optional(),
-});
+const ApolloPersonSchema = z
+  .object({
+    person: z
+      .object({
+        email: z.string().email().nullable().optional(),
+        email_status: z.string().nullable().optional(),
+        linkedin_url: z.string().nullable().optional(),
+      })
+      .passthrough()
+      .nullable()
+      .optional(),
+  })
+  .passthrough();
 
-export function createApolloProvider(baseUrl = 'https://api.apollo.io/v1'): EnrichmentProvider {
+const ApolloOrgSchema = z
+  .object({
+    organization: z
+      .object({
+        primary_domain: z.string().nullable().optional(),
+        city: z.string().nullable().optional(),
+        state: z.string().nullable().optional(),
+        country: z.string().nullable().optional(),
+      })
+      .passthrough()
+      .nullable()
+      .optional(),
+  })
+  .passthrough();
+
+export function createApolloProvider(opts?: {
+  apiKey?: string;
+  baseUrl?: string;
+}): EnrichmentProvider {
+  const baseUrl = opts?.baseUrl ?? 'https://api.apollo.io';
+  const resolveKey = () => opts?.apiKey ?? getServerEnv().APOLLO_API_KEY ?? '';
+
   return {
     name: 'apollo',
     isConfigured() {
-      return Boolean(getServerEnv().APOLLO_API_KEY);
+      return Boolean(resolveKey());
     },
-    async enrich(req: EnrichmentRequest): Promise<Result<EnrichmentResult, AppError>> {
-      const apiKey = getServerEnv().APOLLO_API_KEY;
+    async enrich(input: EnrichmentInput, field: EnrichmentField): Promise<EnrichmentProviderResult> {
+      const apiKey = resolveKey();
       if (!apiKey) {
-        return ok({ provider: 'apollo', status: 'not_configured' });
+        return { provider: 'apollo', field, status: 'not_configured', value: null, confidence: 0 };
       }
 
       try {
-        const res = await fetch(`${baseUrl}/people/match`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-api-key': apiKey,
-          },
-          body: JSON.stringify({
-            first_name: req.firstName,
-            last_name: req.lastName,
-            name: req.fullName,
-            domain: req.domain,
-            organization_name: req.companyName,
-            linkedin_url: req.linkedinUrl,
-          }),
-          signal: AbortSignal.timeout(10000),
-        });
+        if (field === 'email' || field === 'linkedin') {
+          const { firstName, lastName } = splitPersonName(
+            input.fullName,
+            input.firstName,
+            input.lastName,
+          );
+          const res = await fetch(`${baseUrl}/api/v1/people/match`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Api-Key': apiKey },
+            body: JSON.stringify({
+              first_name: firstName,
+              last_name: lastName,
+              domain: input.domain,
+              organization_name: input.companyName,
+              linkedin_url: input.linkedinUrl,
+            }),
+            signal: AbortSignal.timeout(15000),
+          });
+          if (!res.ok) {
+            return {
+              provider: 'apollo',
+              field,
+              status: 'error',
+              value: null,
+              confidence: 0,
+              errorMessage: `Apollo HTTP ${res.status}`,
+            };
+          }
+          const parsed = ApolloPersonSchema.safeParse(await res.json());
+          const person = parsed.success ? parsed.data.person : null;
+          if (!person) {
+            return { provider: 'apollo', field, status: 'not_found', value: null, confidence: 0 };
+          }
+          if (field === 'linkedin') {
+            const url = normalizeLinkedinProfileUrl(person.linkedin_url);
+            return url
+              ? { provider: 'apollo', field, status: 'verified', value: url, confidence: 0.9 }
+              : { provider: 'apollo', field, status: 'not_found', value: null, confidence: 0 };
+          }
+          if (!person.email) {
+            return { provider: 'apollo', field, status: 'not_found', value: null, confidence: 0 };
+          }
+          if (person.email_status === 'verified') {
+            return {
+              provider: 'apollo',
+              field,
+              status: 'verified',
+              value: person.email,
+              confidence: 0.92,
+              deliverability: 'deliverable',
+            };
+          }
+          return {
+            provider: 'apollo',
+            field,
+            status: 'unverified',
+            value: person.email,
+            confidence: 0.45,
+            deliverability: 'unknown',
+          };
+        }
 
+        if (!input.domain) {
+          return { provider: 'apollo', field, status: 'not_found', value: null, confidence: 0 };
+        }
+        const qs = new URLSearchParams({ domain: input.domain });
+        const res = await fetch(`${baseUrl}/api/v1/organizations/enrich?${qs.toString()}`, {
+          headers: { 'X-Api-Key': apiKey },
+          signal: AbortSignal.timeout(15000),
+        });
         if (!res.ok) {
-          return err(new AppError('UPSTREAM', `Apollo API returned ${res.status}`));
+          return {
+            provider: 'apollo',
+            field,
+            status: 'error',
+            value: null,
+            confidence: 0,
+            errorMessage: `Apollo HTTP ${res.status}`,
+          };
         }
-        const parsed = ApolloResponseSchema.safeParse(await res.json());
-        const person = parsed.success ? parsed.data.person : null;
-        if (!person) {
-          return ok({ provider: 'apollo', status: 'not_found' });
-        }
-
-        const org = person.organization;
-        const hqLocation =
-          org?.city && org?.country
-            ? `${org.city}, ${org.country}`
-            : org?.country ?? org?.city ?? null;
-
-        return ok({
-          provider: 'apollo',
-          status: person.email_status === 'verified' ? 'verified' : person.email ? 'unverified' : 'not_found',
-          email: person.email ?? null,
-          emailConfidence: person.email_status === 'verified' ? 90 : person.email ? 55 : null,
-          linkedinUrl: person.linkedin_url ?? null,
-          title: person.title ?? null,
-          companyDomain: org?.primary_domain ?? req.domain,
-          hqLocation,
-        });
+        const parsed = ApolloOrgSchema.safeParse(await res.json());
+        const org = parsed.success ? parsed.data.organization : null;
+        const val =
+          field === 'domain'
+            ? org?.primary_domain ?? null
+            : [org?.city, org?.state, org?.country].filter(Boolean).join(', ') || null;
+        return val
+          ? { provider: 'apollo', field, status: 'verified', value: val, confidence: 0.9 }
+          : { provider: 'apollo', field, status: 'not_found', value: null, confidence: 0 };
       } catch (error) {
-        return err(new AppError('UPSTREAM', `Apollo request failed: ${String(error)}`));
+        return {
+          provider: 'apollo',
+          field,
+          status: 'error',
+          value: null,
+          confidence: 0,
+          errorMessage: String(error),
+        };
       }
     },
   };
