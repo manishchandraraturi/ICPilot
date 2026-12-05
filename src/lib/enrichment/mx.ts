@@ -1,36 +1,66 @@
 import { resolveMx } from 'node:dns/promises';
 
 export interface MxCheckResult {
+  domain: string;
   mxValid: boolean;
-  mxRecords: string[];
+  records: Array<{ exchange: string; priority: number }>;
+  error?: string;
 }
 
-export type MxResolver = (domain: string) => Promise<Array<{ exchange: string; priority: number }>>;
-
-/**
- * Verifies whether a domain has valid MX records using node:dns/promises.
- * Never throws; returns mxValid: false on NXDOMAIN, NODATA, or timeout.
- */
-export async function verifyDomainMx(
+export type MxResolverFn = (
   domain: string,
-  resolver: MxResolver = resolveMx,
-): Promise<MxCheckResult> {
-  const clean = domain.trim().toLowerCase();
-  if (!clean) {
-    return { mxValid: false, mxRecords: [] };
+) => Promise<Array<{ exchange: string; priority: number }>>;
+
+export function extractEmailDomain(emailOrDomain: string): string | null {
+  const trimmed = emailOrDomain.trim().toLowerCase();
+  if (!trimmed) return null;
+  const atIdx = trimmed.lastIndexOf('@');
+  const domain = atIdx >= 0 ? trimmed.slice(atIdx + 1) : trimmed;
+  if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(domain)) {
+    return null;
   }
+  return domain;
+}
+
+export async function verifyEmailDomainMx(
+  emailOrDomain: string,
+  opts?: { resolveMxFn?: MxResolverFn; timeoutMs?: number },
+): Promise<MxCheckResult> {
+  const domain = extractEmailDomain(emailOrDomain);
+  if (!domain) {
+    return {
+      domain: emailOrDomain,
+      mxValid: false,
+      records: [],
+      error: 'Invalid domain syntax',
+    };
+  }
+
+  const fn = opts?.resolveMxFn ?? resolveMx;
+  const timeoutMs = opts?.timeoutMs ?? 5000;
 
   try {
     const records = await Promise.race([
-      resolver(clean),
-      new Promise<never>((_, reject) => setTimeout(() => reject(new Error('MX timeout')), 5000)),
+      fn(domain),
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error('MX lookup timeout')), timeoutMs),
+      ),
     ]);
-    const exchanges = records.map((r) => r.exchange).filter(Boolean);
+    const validRecords = records
+      .filter((r) => Boolean(r.exchange))
+      .sort((a, b) => a.priority - b.priority);
+
     return {
-      mxValid: exchanges.length > 0,
-      mxRecords: exchanges,
+      domain,
+      mxValid: validRecords.length > 0,
+      records: validRecords,
     };
-  } catch {
-    return { mxValid: false, mxRecords: [] };
+  } catch (error) {
+    return {
+      domain,
+      mxValid: false,
+      records: [],
+      error: String(error),
+    };
   }
 }

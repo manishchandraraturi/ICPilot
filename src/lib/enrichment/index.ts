@@ -14,5 +14,15 @@ export { createApolloProvider } from './apollo';
 export { createClearbitProvider } from './clearbit';
 export { createProspeoProvider } from './prospeo';
 export { getEnrichmentProviderStatuses, getEnrichmentProviders } from './registry';
-export { verifyDomainMx, type MxCheckResult, type MxResolver } from './mx';
-export { runEnrichmentWaterfall, type WaterfallEnrichmentSummary } from './waterfall';
+export {
+  extractEmailDomain,
+  verifyEmailDomainMx,
+  type MxCheckResult,
+  type MxResolverFn,
+} from './mx';
+export {
+  DEFAULT_WATERFALL_ORDER,
+  runEnrichmentWaterfallForField,
+  type WaterfallFieldOutcome,
+} from './waterfall';
+export { enrichLeadById } from './service';

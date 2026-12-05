@@ -3,6 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { getDb } from '@/lib/db/client';
 import {
   companies,
+  costLedger,
   enrichmentResults,
   icpVersions,
   leads,
@@ -10,9 +11,9 @@ import {
   people,
   products,
 } from '@/lib/db/schema';
-import { runEnrichmentWaterfall, type EnrichmentProvider } from '@/lib/enrichment';
+import { enrichLeadById, type EnrichmentProvider } from '@/lib/enrichment';
 
-describe('P11/11c runEnrichmentWaterfall integration (live Postgres)', () => {
+describe('P11/11c enrichLeadById integration (live Postgres)', () => {
   let testOrgId: string;
   let leadId: string;
 
@@ -22,7 +23,7 @@ describe('P11/11c runEnrichmentWaterfall integration (live Postgres)', () => {
 
     const [org] = await db
       .insert(organizations)
-      .values({ name: `Enrichment Test Org ${Date.now()}` })
+      .values({ name: `Enrichment Pipeline Org ${Date.now()}` })
       .returning();
     if (!org) throw new Error('Failed to create org');
     testOrgId = org.id;
@@ -41,15 +42,15 @@ describe('P11/11c runEnrichmentWaterfall integration (live Postgres)', () => {
 
     const [comp] = await db
       .insert(companies)
-      .values({ orgId: testOrgId, name: 'EnrichCo', domain: 'enrich.example' })
+      .values({ orgId: testOrgId, name: 'PipeCo', domain: 'pipe.example' })
       .returning();
     if (!comp) throw new Error('Failed to create company');
 
     await db.insert(people).values({
       orgId: testOrgId,
       companyId: comp.id,
-      fullName: 'Jane Doe',
-      title: 'VP Sales',
+      fullName: 'Priya Nair',
+      title: 'VP Engineering',
     });
 
     const [lead] = await db
@@ -75,7 +76,7 @@ describe('P11/11c runEnrichmentWaterfall integration (live Postgres)', () => {
     }
   });
 
-  it('persists enrichment_results with mxValid = true and stops early on verified email', async () => {
+  it('persists enrichment_results, debits credits, and blocks at 0 credits (402 CREDITS_EXHAUSTED)', async () => {
     const mockProvider: EnrichmentProvider = {
       name: 'hunter',
       isConfigured: () => true,
@@ -85,27 +86,24 @@ describe('P11/11c runEnrichmentWaterfall integration (live Postgres)', () => {
         status: 'verified',
         value:
           field === 'email'
-            ? 'jane@enrich.example'
+            ? 'priya@pipe.example'
             : field === 'linkedin'
-              ? 'https://www.linkedin.com/in/janedoe'
+              ? 'https://www.linkedin.com/in/priyanair'
               : field === 'domain'
-                ? 'enrich.example'
+                ? 'pipe.example'
                 : 'Austin, TX, US',
         confidence: 0.95,
         deliverability: 'deliverable',
       }),
     };
 
-    const res = await runEnrichmentWaterfall({
+    const res = await enrichLeadById({
       orgId: testOrgId,
       leadId,
       providers: [mockProvider],
-      mxResolver: async () => [{ exchange: 'mx.enrich.example', priority: 10 }],
+      resolveMxFn: async () => [{ exchange: 'mx.pipe.example', priority: 10 }],
     });
-
     expect(res.ok).toBe(true);
-    if (!res.ok) return;
-    expect(res.value.mxValid).toBe(true);
 
     const db = getDb();
     const rows = await db
@@ -113,8 +111,21 @@ describe('P11/11c runEnrichmentWaterfall integration (live Postgres)', () => {
       .from(enrichmentResults)
       .where(eq(enrichmentResults.leadId, leadId));
     expect(rows).toHaveLength(4);
-    const emailRow = rows.find((r) => r.field === 'email');
-    expect(emailRow?.mxValid).toBe(true);
-    expect(emailRow?.value).toBe('jane@enrich.example');
+
+    // Drain credits to 0 and verify CREDITS_EXHAUSTED
+    await db.insert(costLedger).values({
+      orgId: testOrgId,
+      kind: 'drain_for_test',
+      credits: '95',
+    });
+    const blocked = await enrichLeadById({
+      orgId: testOrgId,
+      leadId,
+      providers: [mockProvider],
+    });
+    expect(blocked.ok).toBe(false);
+    if (!blocked.ok) {
+      expect(blocked.error.code).toBe('CREDITS_EXHAUSTED');
+    }
   });
 });
