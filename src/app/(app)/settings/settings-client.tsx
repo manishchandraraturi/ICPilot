@@ -1,13 +1,16 @@
 'use client';
 
 import { useState } from 'react';
+import { FounderProfileForm } from '@/components/features/settings/founder-profile-form';
 import { Badge, NavyPill, Surface } from '@/components/glass';
 import { AppShell } from '@/components/shell/app-shell';
+import type { FounderProfileRecord } from '@/lib/graph/founder-profile';
 
 export interface SettingsClientProps {
   llmConfigured: boolean;
   supabaseConfigured: boolean;
   dispatchMode: string;
+  initialFounderProfile?: FounderProfileRecord;
 }
 
 interface TestRunState {
@@ -20,6 +23,7 @@ export function SettingsClient({
   llmConfigured,
   supabaseConfigured,
   dispatchMode,
+  initialFounderProfile,
 }: SettingsClientProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [runState, setRunState] = useState<TestRunState>({
@@ -128,6 +132,10 @@ export function SettingsClient({
             </div>
           ) : null}
         </Surface>
+
+        {initialFounderProfile ? (
+          <FounderProfileForm initialProfile={initialFounderProfile} />
+        ) : null}
       </div>
     </AppShell>
   );

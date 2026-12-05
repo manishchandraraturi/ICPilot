@@ -3,6 +3,23 @@ export {
   syncDiscoveredLeadToGraph,
 } from './domain-sync';
 export {
+  founderEmployerSchema,
+  founderProfileInputSchema,
+  founderSchoolSchema,
+  getFounderProfile,
+  saveFounderProfile,
+  type FounderProfileInput,
+  type FounderProfileRecord,
+} from './founder-profile';
+export {
+  NAMED_CYPHER_QUERIES,
+  NAMED_QUERY_NAMES,
+  findWarmPathsInProjection,
+  runNamedGraphQuery,
+  type NamedGraphQueryName,
+  type WarmPathMatch,
+} from './queries';
+export {
   checkNeo4jConnectivity,
   closeNeo4jDriver,
   getNeo4jDriver,
