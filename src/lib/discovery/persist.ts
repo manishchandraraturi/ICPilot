@@ -11,6 +11,7 @@ import {
 } from '@/lib/db/schema';
 import { AppError } from '@/lib/errors';
 import { emitAgentEvent } from '@/lib/events';
+import { syncDiscoveredLeadToGraph } from '@/lib/graph';
 import type { IcpFields } from '@/lib/icp/schema';
 import { logger } from '@/lib/logger';
 import { err, ok, type Result } from '@/lib/result';
@@ -260,16 +261,16 @@ export async function persistVerifiedDiscoveryCandidate(
   }
 
   try {
-    const leadId = await getDb().transaction(async (tx) => {
-      const companyId = await upsertCompanyTx(tx, args.orgId, candidate);
+    const { persistedLeadId, companyId, personId } = await getDb().transaction(async (tx) => {
+      const cid = await upsertCompanyTx(tx, args.orgId, candidate);
 
-      let personId: string | null = null;
+      let pid: string | null = null;
       if (matchedPerson) {
         const [personRow] = await tx
           .insert(people)
           .values({
             orgId: args.orgId,
-            companyId,
+            companyId: cid,
             fullName: matchedPerson.full_name,
             title: matchedPerson.title,
             seniority: matchedPerson.seniority,
@@ -277,16 +278,16 @@ export async function persistVerifiedDiscoveryCandidate(
             isDemo: false,
           })
           .returning({ id: people.id });
-        personId = personRow?.id ?? null;
+        pid = personRow?.id ?? null;
       }
 
-      const persistedLeadId = await upsertLeadTx({
+      const lid = await upsertLeadTx({
         tx,
         orgId: args.orgId,
         productId: args.productId,
         icpVersionId: args.icpVersionId,
-        companyId,
-        primaryPersonId: personId,
+        companyId: cid,
+        primaryPersonId: pid,
         excluded: verdict.excluded,
         exclusionReason: verdict.reason,
         exclusionSourceId: verdict.excluded ? (companyCitation?.sourceId ?? null) : null,
@@ -296,15 +297,49 @@ export async function persistVerifiedDiscoveryCandidate(
         tx,
         orgId: args.orgId,
         runId: args.runId,
-        leadId: persistedLeadId,
-        companyId,
+        leadId: lid,
+        companyId: cid,
         candidate,
         citations,
         excluded: verdict.excluded,
         exclusionReason: verdict.reason,
       });
 
-      return persistedLeadId;
+      return { persistedLeadId: lid, companyId: cid, personId: pid };
+    });
+
+    const leadId = persistedLeadId;
+    await syncDiscoveredLeadToGraph({
+      orgId: args.orgId,
+      product: { id: args.productId, name: 'Product' },
+      company: {
+        id: companyId,
+        name: candidate.company,
+        domain: candidate.domain,
+        industry: candidate.industry,
+        naics: candidate.naics,
+        employeeCount: candidate.employee_count,
+        hqCountry: candidate.hq_country,
+        isDemo: false,
+      },
+      lead: {
+        fitScore: null,
+        intentScore: null,
+        tier: null,
+        icpVersionId: args.icpVersionId,
+        excluded: verdict.excluded,
+      },
+      person:
+        matchedPerson && personId
+          ? {
+              id: personId,
+              fullName: matchedPerson.full_name,
+              title: matchedPerson.title,
+              seniority: matchedPerson.seniority,
+              linkedinUrl: matchedPerson.linkedin_url,
+              sourceUrl: matchedPerson.person_source_url,
+            }
+          : null,
     });
 
     await emitAgentEvent({

@@ -1,4 +1,8 @@
 export {
+  syncCompetitorToGraph,
+  syncDiscoveredLeadToGraph,
+} from './domain-sync';
+export {
   checkNeo4jConnectivity,
   closeNeo4jDriver,
   getNeo4jDriver,
@@ -18,3 +22,21 @@ export {
   type GraphNodeRow,
   type OrgGraphProjection,
 } from './sync';
+export {
+  upsertCompanyNode,
+  upsertCompetitorNode,
+  upsertPersonNode,
+  upsertProductNode,
+  upsertSchoolNode,
+  upsertSignalNode,
+  writeCompetesWithEdge,
+  writeContactedViaEdge,
+  writeHasSignalEdge,
+  writeMatchedToEdge,
+  writePreviouslyEmployedAtEdge,
+  writeRepliedToEdge,
+  writeStudiedAtEdge,
+  writeUsesEdge,
+  writeWorksAtEdge,
+  type CypherWriteRunner,
+} from './writers';

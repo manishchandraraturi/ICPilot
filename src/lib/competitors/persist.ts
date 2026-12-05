@@ -4,6 +4,7 @@ import { competitorClaims, competitorPricing, competitors } from '@/lib/db/schem
 import { verifyCitation } from '@/lib/discovery';
 import { AppError } from '@/lib/errors';
 import { emitAgentEvent } from '@/lib/events';
+import { syncCompetitorToGraph } from '@/lib/graph';
 import { logger } from '@/lib/logger';
 import { err, ok, type Result } from '@/lib/result';
 import type {
@@ -218,6 +219,28 @@ export async function verifyAndPersistCompetitor(args: {
       });
 
       return id;
+    });
+
+    await syncCompetitorToGraph({
+      orgId: args.orgId,
+      product: { id: args.productId, name: 'Product' },
+      competitor: {
+        id: competitorId,
+        name: args.candidate.name,
+        category: args.candidate.kind,
+        domain: args.candidate.domain,
+      },
+    });
+
+    await syncCompetitorToGraph({
+      orgId: args.orgId,
+      product: { id: args.productId, name: 'Product' },
+      competitor: {
+        id: competitorId,
+        name: args.candidate.name,
+        category: args.candidate.kind,
+        domain: args.candidate.domain,
+      },
     });
 
     await emitAgentEvent({
