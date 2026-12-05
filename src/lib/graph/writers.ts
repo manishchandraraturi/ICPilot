@@ -403,3 +403,32 @@ export async function writeUsesEdge(
     },
   );
 }
+
+export async function recordOutreachSentGraphEdge(
+  args: {
+    orgId: string;
+    personId: string;
+    productId: string;
+    channel: string;
+    sentAt: string;
+    messageId: string;
+    actorType?: string;
+  },
+  runner?: CypherWriteRunner,
+): Promise<void> {
+  await writeContactedViaEdge({ ...args, actorType: args.actorType ?? 'rep' }, runner);
+}
+
+export async function recordOutreachReplyGraphEdge(
+  args: {
+    orgId: string;
+    personId: string;
+    productId: string;
+    messageId?: string;
+    repliedAt: string;
+    sentiment?: string | null;
+  },
+  runner?: CypherWriteRunner,
+): Promise<void> {
+  await writeRepliedToEdge({ ...args, messageId: args.messageId ?? 'unknown' }, runner);
+}

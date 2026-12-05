@@ -20,3 +20,15 @@ export {
   type OutreachValidationViolation,
   type ValidationViolationCode,
 } from './validator';
+export { computeOutreachBodyHash, generateSequenceForLead } from './generator';
+export {
+  assertMessageApprovedForDispatch,
+  editOutreachDraftBody,
+  reviewOutreachMessage,
+} from './hitl';
+export {
+  listOutreachQueueForOrg,
+  type OutreachCandidateLead,
+  type OutreachQueueItem,
+  type OutreachSignalExcerpt,
+} from './query';
