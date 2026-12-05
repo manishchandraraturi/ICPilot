@@ -12,6 +12,7 @@ import {
   writeCompetesWithEdge,
   writeHasSignalEdge,
   writeMatchedToEdge,
+  writeUsesEdge,
   writeWorksAtEdge,
   type CypherWriteRunner,
 } from './writers';
@@ -199,5 +200,98 @@ export async function syncCompetitorToGraph(
   } catch (error) {
     logger.warn({ orgId: args.orgId, err: String(error) }, 'best-effort competitor graph sync failed');
     return ok({ synced: false });
+  }
+}
+
+/**
+ * Best-effort graph sync for an ingested signal and optional competitor USES edge (D8, GRA-05).
+ */
+export async function syncSignalToGraph(
+  args: {
+    orgId: string;
+    company: { id: string; name: string };
+    signal: {
+      id: string;
+      type: string;
+      title: string;
+      sourceUrl: string;
+      strength: number;
+      detectedAt: string;
+    };
+    competitor?: {
+      id: string;
+      name: string;
+      category: string;
+      sourceUrl: string;
+      quote: string;
+    } | null;
+  },
+  runner?: CypherWriteRunner,
+): Promise<Result<{ synced: boolean; usesSynced: boolean }, AppError>> {
+  if (!runner && !isNeo4jConfigured()) {
+    return ok({ synced: false, usesSynced: false });
+  }
+
+  try {
+    await upsertCompanyNode(
+      {
+        id: args.company.id,
+        orgId: args.orgId,
+        name: args.company.name,
+        domain: null,
+        industry: null,
+        naics: null,
+        employeeCount: null,
+        hqCountry: null,
+        tier: null,
+        isDemo: false,
+      },
+      runner,
+    );
+    await upsertSignalNode(
+      {
+        id: args.signal.id,
+        orgId: args.orgId,
+        type: args.signal.type,
+        title: args.signal.title,
+        sourceUrl: args.signal.sourceUrl,
+        strength: args.signal.strength,
+        detectedAt: args.signal.detectedAt,
+      },
+      runner,
+    );
+    await writeHasSignalEdge(
+      { orgId: args.orgId, companyId: args.company.id, signalId: args.signal.id },
+      runner,
+    );
+
+    let usesSynced = false;
+    if (args.competitor && args.competitor.sourceUrl && args.competitor.quote) {
+      await upsertCompetitorNode(
+        {
+          id: args.competitor.id,
+          orgId: args.orgId,
+          name: args.competitor.name,
+          category: args.competitor.category,
+          domain: null,
+        },
+        runner,
+      );
+      await writeUsesEdge(
+        {
+          orgId: args.orgId,
+          companyId: args.company.id,
+          competitorId: args.competitor.id,
+          sourceUrl: args.competitor.sourceUrl,
+        },
+        runner,
+      );
+      usesSynced = true;
+    }
+
+    return ok({ synced: true, usesSynced });
+  } catch (error) {
+    logger.warn({ orgId: args.orgId, err: String(error) }, 'best-effort signal graph sync failed');
+    return ok({ synced: false, usesSynced: false });
   }
 }
