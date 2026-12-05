@@ -20,6 +20,7 @@ export {
   type CompetitorDetailItem,
   type CompetitorLandscapeSummary,
 } from './query';
+export { startCompetitorRun, type StartCompetitorRunParams } from './run';
 export {
   COMPETITOR_DOMAIN_REGEX,
   competitorExtractionOutputSchema,
