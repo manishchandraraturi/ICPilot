@@ -11,3 +11,6 @@ export {
 } from './types';
 export { createHunterProvider } from './hunter';
 export { createApolloProvider } from './apollo';
+export { createClearbitProvider } from './clearbit';
+export { createProspeoProvider } from './prospeo';
+export { getEnrichmentProviderStatuses, getEnrichmentProviders } from './registry';
