@@ -36,6 +36,12 @@ describe('GET /api/health', () => {
       db: 'not_configured',
       graph: 'not_configured',
       llm: 'not_configured',
+      enrichment: {
+        hunter: 'not_configured',
+        apollo: 'not_configured',
+        clearbit: 'not_configured',
+        prospeo: 'not_configured',
+      },
       providers: {
         tavily: 'not_configured',
         serper: 'not_configured',
@@ -86,6 +92,12 @@ describe('GET /api/health', () => {
       db: 'not_configured',
       graph: 'not_configured',
       llm: 'configured',
+      enrichment: {
+        hunter: 'configured',
+        apollo: 'not_configured',
+        clearbit: 'not_configured',
+        prospeo: 'not_configured',
+      },
       providers: {
         tavily: 'configured',
         serper: 'not_configured',

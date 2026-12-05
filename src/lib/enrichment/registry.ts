@@ -1,3 +1,5 @@
+import type { ServerEnv } from '@/lib/env';
+import { getServerEnv } from '@/lib/env';
 import { createApolloProvider } from './apollo';
 import { createClearbitProvider } from './clearbit';
 import { createHunterProvider } from './hunter';
@@ -13,15 +15,14 @@ export function getEnrichmentProviders(): EnrichmentProvider[] {
   ];
 }
 
-export function getEnrichmentProviderStatuses(): Record<
-  EnrichmentProviderName,
-  'configured' | 'not_configured'
-> {
-  const providers = getEnrichmentProviders();
+export function getEnrichmentProviderStatuses(
+  envOverride?: Partial<ServerEnv>,
+): Record<EnrichmentProviderName, 'configured' | 'not_configured'> {
+  const env = envOverride ?? getServerEnv();
   return {
-    hunter: providers[0]?.isConfigured() ? 'configured' : 'not_configured',
-    apollo: providers[1]?.isConfigured() ? 'configured' : 'not_configured',
-    clearbit: providers[2]?.isConfigured() ? 'configured' : 'not_configured',
-    prospeo: providers[3]?.isConfigured() ? 'configured' : 'not_configured',
+    hunter: env.HUNTER_API_KEY ? 'configured' : 'not_configured',
+    apollo: env.APOLLO_API_KEY ? 'configured' : 'not_configured',
+    clearbit: env.CLEARBIT_API_KEY ? 'configured' : 'not_configured',
+    prospeo: env.PROSPEO_API_KEY ? 'configured' : 'not_configured',
   };
 }

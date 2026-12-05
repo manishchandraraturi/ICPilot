@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { NextResponse } from 'next/server';
+import { getEnrichmentProviderStatuses } from '@/lib/enrichment';
 import { getServerEnv, type ServerEnv } from '@/lib/env';
 import { isNeo4jConfigured } from '@/lib/graph/neo4j';
 import { AppError, errorToJson, toHttpStatus } from '@/lib/errors';
@@ -25,6 +26,7 @@ interface HealthPayload {
     flexprice: ProviderStatus;
     band: ProviderStatus;
   };
+  enrichment: Record<'hunter' | 'apollo' | 'clearbit' | 'prospeo', ProviderStatus>;
   dispatchMode: ServerEnv['DISPATCH_MODE'];
 }
 
@@ -55,6 +57,7 @@ function buildHealthPayload(env: ServerEnv): HealthPayload {
     db: toStatus(Boolean(env.DATABASE_URL)),
     graph: isNeo4jConfigured(env) ? 'configured' : 'not_configured',
     llm: toStatus(llmConfigured),
+    enrichment: getEnrichmentProviderStatuses(env),
     providers: {
       tavily: toStatus(Boolean(env.TAVILY_API_KEY)),
       serper: toStatus(Boolean(env.SERPER_API_KEY)),
