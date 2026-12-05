@@ -24,3 +24,9 @@ export {
   type SignalRefreshResult,
   type SignalRefreshStatus,
 } from './refresh';
+export {
+  evaluateGraphReasoningForOrg,
+  type DisplacementOpportunityItem,
+  type GraphReasoningSummary,
+  type JobReqEvaluationItem,
+} from './reasoning';

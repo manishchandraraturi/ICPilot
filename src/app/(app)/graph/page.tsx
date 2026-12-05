@@ -1,5 +1,6 @@
 import { Surface } from '@/components/glass';
 import { GraphWorkspace } from '@/components/features/graph';
+import { GraphReasoningCards } from '@/components/features/signals';
 import { requireUser } from '@/lib/auth/session';
 import {
   getFounderProfile,
@@ -7,6 +8,7 @@ import {
   loadOrgGraphProjectionFromPostgres,
   type GraphNodeRow,
 } from '@/lib/graph';
+import { evaluateGraphReasoningForOrg } from '@/lib/signals';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,9 +26,10 @@ export default async function GraphPage() {
     );
   }
 
-  const [projectionRes, founderRes] = await Promise.all([
+  const [projectionRes, founderRes, reasoningRes] = await Promise.all([
     loadOrgGraphProjectionFromPostgres(auth.value.orgId),
     getFounderProfile(auth.value.orgId, auth.value.userId),
+    evaluateGraphReasoningForOrg(auth.value.orgId),
   ]);
 
   if (!projectionRes.ok) {
@@ -69,6 +72,12 @@ export default async function GraphPage() {
         neo4jConfigured={isNeo4jConfigured()}
         companies={companies}
       />
+      {reasoningRes.ok ? (
+        <GraphReasoningCards
+          jobReqEvaluations={reasoningRes.value.jobReqEvaluations}
+          displacementOpportunities={reasoningRes.value.displacementOpportunities}
+        />
+      ) : null}
     </div>
   );
 }
