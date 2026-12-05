@@ -98,3 +98,4 @@ Status values: `TODO`, `IN PROGRESS`, `BLOCKED`, `DONE`.
 - 2026-11-29 · P0/0b · Zod env, Result, AppError + HTTP map, redacting pino logger, error boundaries, /api/health, check-env, ESLint process.env guard, unit tests · a75c27f
 - 2026-11-29 · P0/0a · Repo folders, Next.js 16 App Router + TS strict + Tailwind v4 + ESLint/Vitest/Playwright/Drizzle tooling + Zod strict smoke test · 64124e5
 <!-- append slice entries here: date · phase/slice · summary · commit hash -->
+- 2026-12-05 · **P9/9d** · Added `POST /api/graph/query` & `POST /api/graph/rebuild`, `/graph` interactive explorer (`ForceGraphExplorer`, `WarmPathFinder`, `GraphWorkspace`, Saved Named Queries), unit tests (`tests/unit/graph-ui.test.tsx`), live Postgres integration test (`tests/integration/graph-api.test.ts`), and `evidence/P9/graph-1440x900.png`. `GRA-01`..`GRA-03` remain `IN PROGRESS` awaiting `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD` in `.env.local`.
