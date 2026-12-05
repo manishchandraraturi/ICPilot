@@ -1,26 +1,22 @@
-export const SCORING_CONFIG = {
-  weights: {
-    fit: 0.55,
-    intent: 0.45,
-  },
-  fitComponents: {
-    industryMatch: 30,
-    sizeMatch: 25,
-    geoMatch: 20,
-    techMatch: 25,
-  },
-  tierThresholds: {
-    A: 75,
-    B: 50,
-    C: 0,
-  },
-  signalHalfLifeDays: 30,
+export const FIT_WEIGHTS = {
+  industry: 25,
+  size: 20,
+  persona: 20,
+  geography: 10,
+  techStack: 10,
+  referenceSimilarity: 15,
 } as const;
 
-export type LeadTier = 'A' | 'B' | 'C';
+export const INTENT_POINTS = {
+  funding: 30,
+  relevant_job_posting: 25,
+  exec_hire: 20,
+  tech_change: 15,
+  competitor_churn_or_renewal: 25,
+  press_mention: 10,
+} as const;
 
-export function tierFromCompositeScore(score: number): LeadTier {
-  if (score >= SCORING_CONFIG.tierThresholds.A) return 'A';
-  if (score >= SCORING_CONFIG.tierThresholds.B) return 'B';
-  return 'C';
-}
+export const MAX_COUNTED_JOB_POSTINGS = 2;
+export const INTENT_HALF_LIFE_DAYS = 30;
+export const COMPOSITE_WEIGHTS = { fit: 0.6, intent: 0.4 } as const;
+export const TIER_THRESHOLDS = { A: 75, B: 50 } as const;

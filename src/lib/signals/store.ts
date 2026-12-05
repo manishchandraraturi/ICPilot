@@ -13,6 +13,7 @@ import { isNeo4jConfigured } from '@/lib/graph/neo4j';
 import { upsertSignalNode, writeHasSignalEdge, writeUsesEdge } from '@/lib/graph/writers';
 import { logger } from '@/lib/logger';
 import { ok, type Result } from '@/lib/result';
+import { reScoreLeadsForCompany } from '@/lib/scoring';
 import type { SignalExtractionOutput } from './schema';
 import type { PersistedSignalRecord, SignalType } from './types';
 
@@ -229,6 +230,10 @@ export async function verifyAndPersistCompanySignals(
     } catch (error) {
       logger.warn({ orgId: args.orgId, err: String(error) }, 'best-effort Signal graph sync failed');
     }
+  }
+
+  if (savedSignals.length > 0) {
+    await reScoreLeadsForCompany(args.orgId, args.companyId);
   }
 
   return ok({

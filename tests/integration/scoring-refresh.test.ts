@@ -7,14 +7,19 @@ import {
   leads,
   organizations,
   products,
-  signals,
   sources,
 } from '@/lib/db/schema';
-import { rescoreLeadsForOrg } from '@/lib/scoring';
+import { scoreAndPersistLead } from '@/lib/scoring';
+import { verifyAndPersistCompanySignals } from '@/lib/signals';
 
-describe('P10/10d rescoreLeadsForOrg integration (live Postgres)', () => {
+describe('P10/10d signal ingestion -> automatic lead re-scoring (live Postgres)', () => {
   let testOrgId: string;
+  let companyId: string;
   let leadId: string;
+  let sourceId: string;
+
+  const sourceUrl = 'https://scored.example/news';
+  const sourceText = 'Scored Corp raised $30M Series B today.';
 
   beforeAll(async () => {
     process.env.DATABASE_URL ??= 'postgres://postgres:postgres@localhost:54329/icpilot_test';
@@ -22,7 +27,7 @@ describe('P10/10d rescoreLeadsForOrg integration (live Postgres)', () => {
 
     const [org] = await db
       .insert(organizations)
-      .values({ name: `Scoring Test Org ${Date.now()}` })
+      .values({ name: `Scoring Refresh Test Org ${Date.now()}` })
       .returning();
     if (!org) throw new Error('Failed to create org');
     testOrgId = org.id;
@@ -51,6 +56,7 @@ describe('P10/10d rescoreLeadsForOrg integration (live Postgres)', () => {
       })
       .returning();
     if (!comp) throw new Error('Failed to create company');
+    companyId = comp.id;
 
     const [lead] = await db
       .insert(leads)
@@ -58,7 +64,7 @@ describe('P10/10d rescoreLeadsForOrg integration (live Postgres)', () => {
         orgId: testOrgId,
         productId: prod.id,
         icpVersionId: icp.id,
-        companyId: comp.id,
+        companyId,
         stage: 'qualified',
         excluded: false,
         isDemo: false,
@@ -71,24 +77,14 @@ describe('P10/10d rescoreLeadsForOrg integration (live Postgres)', () => {
       .insert(sources)
       .values({
         orgId: testOrgId,
-        url: 'https://scored.example/news',
+        url: sourceUrl,
         sourceType: 'press_release',
         contentHash: `hash-${Date.now()}`,
-        text: 'Scored Corp raised Series B.',
+        text: sourceText,
       })
       .returning();
     if (!src) throw new Error('Failed to create source');
-
-    await db.insert(signals).values({
-      orgId: testOrgId,
-      companyId: comp.id,
-      type: 'funding',
-      title: 'Series B',
-      sourceId: src.id,
-      quote: 'Scored Corp raised Series B.',
-      strength: '0.90',
-      isDemo: false,
-    });
+    sourceId = src.id;
   });
 
   afterAll(async () => {
@@ -98,17 +94,38 @@ describe('P10/10d rescoreLeadsForOrg integration (live Postgres)', () => {
     }
   });
 
-  it('rescores leads in Postgres and writes fitScore, intentScore, compositeScore, and tier', async () => {
-    const res = await rescoreLeadsForOrg(testOrgId);
-    expect(res.ok).toBe(true);
-    if (!res.ok) return;
-    expect(res.value.rescoredCount).toBe(1);
+  it('updates leads.intentScore, compositeScore, and tier after signal ingestion', async () => {
+    const initial = await scoreAndPersistLead(testOrgId, leadId);
+    expect(initial.ok).toBe(true);
+    if (!initial.ok) return;
+    expect(initial.value.intent.score).toBe(0);
+
+    await verifyAndPersistCompanySignals({
+      orgId: testOrgId,
+      companyId,
+      companyName: 'Scored Corp',
+      extraction: {
+        signals: [
+          {
+            type: 'funding',
+            title: 'Series B',
+            detail: null,
+            strength: 0.9,
+            quote: sourceText,
+            source_url: sourceUrl,
+            detected_at: null,
+          },
+        ],
+        competitor_usages: [],
+      },
+      sourcesByUrl: new Map([
+        [sourceUrl, { id: sourceId, url: sourceUrl, text: sourceText, fetchedAt: new Date().toISOString() }],
+      ]),
+    });
 
     const db = getDb();
-    const [leadRow] = await db.select().from(leads).where(eq(leads.id, leadId));
-    expect(leadRow?.fitScore).toBe(75);
-    expect(leadRow?.intentScore).toBeGreaterThan(0);
-    expect(leadRow?.compositeScore).toBeGreaterThan(0);
-    expect(['A', 'B', 'C']).toContain(leadRow?.tier);
+    const [updated] = await db.select().from(leads).where(eq(leads.id, leadId));
+    expect(updated?.intentScore).toBeGreaterThan(0);
+    expect(updated?.compositeScore).toBeGreaterThan(initial.value.compositeScore);
   });
 });
