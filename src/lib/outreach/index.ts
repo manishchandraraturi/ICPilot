@@ -1,14 +1,22 @@
 export {
-  type CopyValidationResult,
   type OutreachChannel,
-  type PersonaRule,
-  type PersonaTier,
-  type SequenceStepConfig,
+  type OutreachMessageStatus,
+  type PersonaMessagingRule,
+  type SequenceStepBlueprint,
+  type ValuePropositionOption,
 } from './types';
+export { outreachDraftPayloadSchema, type OutreachDraftPayload } from './schema';
 export {
-  DEFAULT_SEQUENCE_STEPS,
-  PERSONA_RULES,
+  DEFAULT_BANNED_PHRASES,
+  DEFAULT_SEQUENCE_BLUEPRINT,
+  PERSONA_MESSAGING_RULES,
   buildVariantId,
-  classifyPersonaTier,
-} from './persona-rules';
-export { validateOutreachCopy } from './validator';
+  extractValuePropositions,
+  resolvePersonaRule,
+} from './templates';
+export {
+  validateOutreachDraft,
+  type OutreachValidationResult,
+  type OutreachValidationViolation,
+  type ValidationViolationCode,
+} from './validator';

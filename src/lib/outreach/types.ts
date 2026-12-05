@@ -1,24 +1,38 @@
-export type PersonaTier = 'c_suite' | 'vp' | 'director' | 'ic_manager';
-
 export type OutreachChannel = 'email' | 'linkedin';
 
-export interface PersonaRule {
-  tier: PersonaTier;
+export type OutreachMessageStatus =
+  | 'draft'
+  | 'needs_review'
+  | 'approved'
+  | 'rejected'
+  | 'queued'
+  | 'sent'
+  | 'delivered'
+  | 'bounced'
+  | 'replied';
+
+export interface PersonaMessagingRule {
+  roleKey: string;
+  label: string;
   tone: string;
-  maxWords: number;
+  emailMaxWords: number;
+  linkedinMaxWords: number;
+  maxCtas: number;
   ctaStyle: string;
+  bannedPhrases: string[];
 }
 
-export interface SequenceStepConfig {
-  stepNumber: number;
+export interface SequenceStepBlueprint {
+  stepIndex: number;
+  dayOffset: number;
   channel: OutreachChannel;
-  delayDays: number;
-  purpose: string;
+  templateId: string;
+  label: string;
+  goal: string;
 }
 
-export interface CopyValidationResult {
-  valid: boolean;
-  wordCount: number;
-  maxWords: number;
-  reasons: string[];
+export interface ValuePropositionOption {
+  id: string;
+  label: string;
+  statement: string;
 }
