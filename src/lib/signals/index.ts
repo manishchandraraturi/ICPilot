@@ -1,12 +1,19 @@
+export { SIGNAL_TYPES, type PersistedSignalRecord, type SignalType } from './types';
 export {
-  SIGNAL_TYPES,
-  extractSignalsFromSource,
-  type ExtractSignalsInput,
-  type SignalType,
-  type VerifiedExtractedSignal,
+  extractedCompetitorUsageSchema,
+  extractedSignalItemSchema,
+  signalExtractionOutputSchema,
+  type ExtractedCompetitorUsage,
+  type ExtractedSignalItem,
+  type SignalExtractionOutput,
+} from './schema';
+export {
+  extractSignalsFromSources,
+  type ExtractSignalsFromSourcesArgs,
 } from './extractor';
 export {
-  ingestSignalsForCompany,
-  type IngestSignalsInput,
-  type IngestSignalsResult,
-} from './ingest';
+  verifyAndPersistCompanySignals,
+  type SourceTextRecord,
+  type VerifyAndPersistSignalsArgs,
+  type VerifyAndPersistSignalsResult,
+} from './store';
