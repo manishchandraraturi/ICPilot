@@ -11,9 +11,9 @@ import {
   signals,
   sources,
 } from '@/lib/db/schema';
-import { evaluateGraphReasoningForOrg } from '@/lib/signals';
+import { getGraphReasoningInsights } from '@/lib/signals';
 
-describe('P10/10c evaluateGraphReasoningForOrg integration (live Postgres)', () => {
+describe('P10/10c getGraphReasoningInsights integration (live Postgres)', () => {
   let testOrgId: string;
   let leadId: string;
 
@@ -42,7 +42,7 @@ describe('P10/10c evaluateGraphReasoningForOrg integration (live Postgres)', () 
 
     const [comp] = await db
       .insert(companies)
-      .values({ orgId: testOrgId, name: 'Acme Cloud', domain: 'acme.example' })
+      .values({ orgId: testOrgId, name: 'Apex FinOps', domain: 'apex.example' })
       .returning();
     if (!comp) throw new Error('Failed to create company');
 
@@ -65,7 +65,7 @@ describe('P10/10c evaluateGraphReasoningForOrg integration (live Postgres)', () 
     await db.insert(competitors).values({
       orgId: testOrgId,
       productId: prod.id,
-      name: 'LegacyCRM',
+      name: 'LegacyBilling',
       category: 'direct',
       isDemo: false,
     });
@@ -74,10 +74,10 @@ describe('P10/10c evaluateGraphReasoningForOrg integration (live Postgres)', () 
       .insert(sources)
       .values({
         orgId: testOrgId,
-        url: 'https://acme.example/careers',
+        url: 'https://apex.example/careers',
         sourceType: 'job_posting',
         contentHash: `hash-${Date.now()}`,
-        text: 'Acme Cloud is hiring VP of RevOps and reviewing LegacyCRM renewal.',
+        text: 'Apex FinOps is hiring VP of Finance and Director of RevOps while reviewing LegacyBilling renewal.',
       })
       .returning();
     if (!src) throw new Error('Failed to create source');
@@ -87,9 +87,19 @@ describe('P10/10c evaluateGraphReasoningForOrg integration (live Postgres)', () 
         orgId: testOrgId,
         companyId: comp.id,
         type: 'job_posting',
-        title: 'Hiring VP of RevOps',
+        title: 'VP of Finance',
         sourceId: src.id,
-        quote: 'Acme Cloud is hiring VP of RevOps',
+        quote: 'Apex FinOps is hiring VP of Finance',
+        strength: '0.85',
+        isDemo: false,
+      },
+      {
+        orgId: testOrgId,
+        companyId: comp.id,
+        type: 'job_posting',
+        title: 'Director of RevOps',
+        sourceId: src.id,
+        quote: 'Director of RevOps',
         strength: '0.85',
         isDemo: false,
       },
@@ -97,9 +107,9 @@ describe('P10/10c evaluateGraphReasoningForOrg integration (live Postgres)', () 
         orgId: testOrgId,
         companyId: comp.id,
         type: 'renewal_window',
-        title: 'LegacyCRM renewal review',
+        title: 'LegacyBilling renewal review',
         sourceId: src.id,
-        quote: 'reviewing LegacyCRM renewal',
+        quote: 'reviewing LegacyBilling renewal',
         strength: '0.90',
         isDemo: false,
       },
@@ -113,15 +123,16 @@ describe('P10/10c evaluateGraphReasoningForOrg integration (live Postgres)', () 
     }
   });
 
-  it('flags leads.likelyEvaluating = true and returns job-req & displacement items', async () => {
-    const res = await evaluateGraphReasoningForOrg(testOrgId);
+  it('updates leads.likelyEvaluating = true and returns Q2 + Q3 evidence', async () => {
+    const res = await getGraphReasoningInsights(testOrgId);
     expect(res.ok).toBe(true);
     if (!res.ok) return;
 
     expect(res.value.jobReqEvaluations).toHaveLength(1);
+    expect(res.value.jobReqEvaluations[0]?.stage).toBe('likely_evaluating');
+    expect(res.value.jobReqEvaluations[0]?.evidence).toHaveLength(2);
     expect(res.value.displacementOpportunities).toHaveLength(1);
-    expect(res.value.displacementOpportunities[0]?.competitorName).toBe('LegacyCRM');
-    expect(res.value.leadsFlaggedCount).toBe(1);
+    expect(res.value.displacementOpportunities[0]?.competitor).toBe('LegacyBilling');
 
     const db = getDb();
     const [leadRow] = await db.select().from(leads).where(eq(leads.id, leadId));

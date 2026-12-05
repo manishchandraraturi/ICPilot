@@ -25,8 +25,10 @@ export {
   type SignalRefreshStatus,
 } from './refresh';
 export {
-  evaluateGraphReasoningForOrg,
+  evaluateDisplacementOpportunities,
+  evaluateJobReqSignals,
+  getGraphReasoningInsights,
+  syncLikelyEvaluatingFlags,
   type DisplacementOpportunityItem,
-  type GraphReasoningSummary,
   type JobReqEvaluationItem,
 } from './reasoning';
