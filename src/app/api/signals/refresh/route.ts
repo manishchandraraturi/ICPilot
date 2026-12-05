@@ -2,14 +2,14 @@ import { z } from 'zod';
 import { requireUser } from '@/lib/auth/session';
 import { AppError } from '@/lib/errors';
 import { jsonError, resultToResponse } from '@/lib/http/api-response';
-import { refreshWatchedCompaniesForOrg } from '@/lib/signals';
+import { refreshSignalsForOrg } from '@/lib/signals';
 
 export const maxDuration = 60;
 
 const RefreshSignalsBodySchema = z
   .object({
     companyId: z.string().uuid().optional(),
-    limit: z.number().int().min(1).max(25).optional(),
+    maxCompanies: z.number().int().min(1).max(20).optional(),
   })
   .strict();
 
@@ -33,10 +33,10 @@ export async function POST(req: Request) {
     }
   }
 
-  const result = await refreshWatchedCompaniesForOrg({
+  const result = await refreshSignalsForOrg({
     orgId: auth.value.orgId,
     companyId: body.companyId,
-    limit: body.limit,
+    maxCompanies: body.maxCompanies,
   });
   return resultToResponse(result);
 }

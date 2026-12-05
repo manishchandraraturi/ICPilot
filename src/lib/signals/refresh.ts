@@ -1,46 +1,115 @@
-import { and, desc, eq, isNotNull } from 'drizzle-orm';
+import { and, count, desc, eq, isNotNull, max, sql } from 'drizzle-orm';
 import { getDb } from '@/lib/db/client';
-import { companies, competitors, sources } from '@/lib/db/schema';
-import type { AppError } from '@/lib/errors';
+import { agentEvents, companies, competitors, leads, signals, sources } from '@/lib/db/schema';
+import { AppError } from '@/lib/errors';
 import { emitAgentEvent } from '@/lib/events';
-import { ok, type Result } from '@/lib/result';
+import { err, ok, type Result } from '@/lib/result';
 import { extractSignalsFromSources } from './extractor';
 import { verifyAndPersistCompanySignals } from './store';
 
-export interface RefreshSignalsSummary {
-  companiesProcessed: number;
-  signalsSaved: number;
-  usesEdgesVerified: number;
-  lastRefreshed: string;
+export interface SignalRefreshResult {
+  orgId: string;
+  lastRefreshedAt: string;
+  companiesChecked: number;
+  newSignals: number;
+  rejectedSignals: number;
+  verifiedUsesEdges: number;
+}
+
+export interface SignalRefreshStatus {
+  lastRefreshedAt: string | null;
+  signalCount: number;
 }
 
 /**
- * Re-fetches a watched company's domain/sources, extracts & verifies signals,
- * updates companies.updatedAt (last_refreshed), and returns summary.
+ * Returns the latest signal refresh timestamp and active signal count for an org/company.
  */
-export async function refreshWatchedCompaniesForOrg(args: {
+export async function getSignalRefreshStatus(
+  orgId: string,
+  companyId?: string,
+): Promise<Result<SignalRefreshStatus, AppError>> {
+  const db = getDb();
+
+  const [sigAgg] = await db
+    .select({
+      total: count(signals.id),
+      latestDetected: max(signals.detectedAt),
+    })
+    .from(signals)
+    .where(
+      companyId
+        ? and(eq(signals.orgId, orgId), eq(signals.companyId, companyId), eq(signals.isDemo, false))
+        : and(eq(signals.orgId, orgId), eq(signals.isDemo, false)),
+    );
+
+  const [eventRow] = await db
+    .select({ ts: agentEvents.ts })
+    .from(agentEvents)
+    .where(
+      and(
+        eq(agentEvents.orgId, orgId),
+        eq(agentEvents.type, 'reason'),
+        sql`${agentEvents.data}->>'kind' = 'signal_refresh'`,
+      ),
+    )
+    .orderBy(desc(agentEvents.ts))
+    .limit(1);
+
+  const latestSig = sigAgg?.latestDetected ? new Date(sigAgg.latestDetected).getTime() : 0;
+  const latestEvt = eventRow?.ts ? new Date(eventRow.ts).getTime() : 0;
+  const maxMs = Math.max(latestSig, latestEvt);
+
+  return ok({
+    lastRefreshedAt: maxMs > 0 ? new Date(maxMs).toISOString() : null,
+    signalCount: Number(sigAgg?.total ?? 0),
+  });
+}
+
+/**
+ * Refreshes signals for watched/active companies in an org (or a single companyId).
+ */
+export async function refreshSignalsForOrg(args: {
   orgId: string;
   companyId?: string;
-  limit?: number;
-  runId?: string;
-}): Promise<Result<RefreshSignalsSummary, AppError>> {
+  maxCompanies?: number;
+}): Promise<Result<SignalRefreshResult, AppError>> {
   const db = getDb();
-  const limit = Math.min(Math.max(args.limit ?? 10, 1), 25);
+  const cap = Math.min(20, Math.max(1, args.maxCompanies ?? 5));
 
-  const watchedCompanies = await db
-    .select({
-      id: companies.id,
-      name: companies.name,
-      domain: companies.domain,
-    })
-    .from(companies)
-    .where(
-      args.companyId
-        ? and(eq(companies.orgId, args.orgId), eq(companies.id, args.companyId))
-        : and(eq(companies.orgId, args.orgId), isNotNull(companies.domain)),
-    )
-    .orderBy(desc(companies.createdAt))
-    .limit(limit);
+  let targetCompanies: Array<{ id: string; name: string; domain: string | null }> = [];
+
+  if (args.companyId) {
+    const [row] = await db
+      .select({ id: companies.id, name: companies.name, domain: companies.domain })
+      .from(companies)
+      .where(
+        and(
+          eq(companies.id, args.companyId),
+          eq(companies.orgId, args.orgId),
+          eq(companies.isDemo, false),
+        ),
+      )
+      .limit(1);
+
+    if (!row) {
+      return err(new AppError('NOT_FOUND', 'Company not found'));
+    }
+    targetCompanies = [row];
+  } else {
+    targetCompanies = await db
+      .selectDistinct({ id: companies.id, name: companies.name, domain: companies.domain })
+      .from(companies)
+      .innerJoin(leads, eq(leads.companyId, companies.id))
+      .where(
+        and(
+          eq(companies.orgId, args.orgId),
+          eq(companies.isDemo, false),
+          eq(leads.isDemo, false),
+          eq(leads.excluded, false),
+        ),
+      )
+      .limit(cap);
+  }
 
   const orgCompetitors = await db
     .select({ name: competitors.name })
@@ -48,11 +117,11 @@ export async function refreshWatchedCompaniesForOrg(args: {
     .where(and(eq(competitors.orgId, args.orgId), eq(competitors.isDemo, false)));
   const competitorNames = orgCompetitors.map((c) => c.name);
 
-  let signalsSaved = 0;
-  let usesEdgesVerified = 0;
-  const now = new Date();
+  let newSignals = 0;
+  let rejectedSignals = 0;
+  let verifiedUsesEdges = 0;
 
-  for (const company of watchedCompanies) {
+  for (const company of targetCompanies) {
     const recentSources = await db
       .select({
         id: sources.id,
@@ -67,94 +136,99 @@ export async function refreshWatchedCompaniesForOrg(args: {
       .orderBy(desc(sources.fetchedAt))
       .limit(5);
 
-    if (recentSources.length > 0) {
-      const extractionRes = await extractSignalsFromSources({
-        orgId: args.orgId,
-        runId: args.runId,
-        companyName: company.name,
-        companyDomain: company.domain,
-        competitorNames,
-        sources: recentSources.map((s) => ({
-          id: s.id,
-          url: s.url,
-          title: s.title,
-          sourceType: s.sourceType,
-          text: s.text,
-          fetchedAt: s.fetchedAt.toISOString(),
-        })),
-      });
+    if (recentSources.length === 0) continue;
 
-      if (extractionRes.ok) {
-        const sourcesByUrl = new Map(
-          recentSources.map((s) => [
-            s.url,
-            { id: s.id, url: s.url, text: s.text, fetchedAt: s.fetchedAt.toISOString() },
-          ]),
-        );
-        const persistRes = await verifyAndPersistCompanySignals({
-          orgId: args.orgId,
-          companyId: company.id,
-          companyName: company.name,
-          runId: args.runId,
-          extraction: extractionRes.value,
-          sourcesByUrl,
-        });
-        if (persistRes.ok) {
-          signalsSaved += persistRes.value.savedSignals.length;
-          usesEdgesVerified += persistRes.value.verifiedUsesEdges.length;
-        }
-      }
+    const extractionRes = await extractSignalsFromSources({
+      orgId: args.orgId,
+      companyName: company.name,
+      companyDomain: company.domain,
+      competitorNames,
+      sources: recentSources.map((s) => ({
+        id: s.id,
+        url: s.url,
+        title: s.title,
+        sourceType: s.sourceType,
+        text: s.text,
+        fetchedAt: s.fetchedAt.toISOString(),
+      })),
+    });
+
+    if (!extractionRes.ok) continue;
+
+    const sourcesByUrl = new Map(
+      recentSources.map((s) => [
+        s.url,
+        { id: s.id, url: s.url, text: s.text, fetchedAt: s.fetchedAt.toISOString() },
+      ]),
+    );
+
+    const persistRes = await verifyAndPersistCompanySignals({
+      orgId: args.orgId,
+      companyId: company.id,
+      companyName: company.name,
+      extraction: extractionRes.value,
+      sourcesByUrl,
+    });
+
+    if (persistRes.ok) {
+      newSignals += persistRes.value.savedSignals.length;
+      rejectedSignals += persistRes.value.rejectedSignalsCount;
+      verifiedUsesEdges += persistRes.value.verifiedUsesEdges.length;
     }
   }
 
+  const lastRefreshedAt = new Date().toISOString();
   await emitAgentEvent({
     orgId: args.orgId,
-    runId: args.runId,
-    type: 'graph',
-    message: `Refreshed signals for ${watchedCompanies.length} watched company(ies)`,
+    type: 'reason',
+    message: `Refreshed signals for ${targetCompanies.length} company(ies): ${newSignals} new signal(s)`,
     data: {
-      companiesProcessed: watchedCompanies.length,
-      signalsSaved,
-      usesEdgesVerified,
-      lastRefreshed: now.toISOString(),
+      kind: 'signal_refresh',
+      lastRefreshedAt,
+      companiesChecked: targetCompanies.length,
+      newSignals,
+      companyId: args.companyId ?? null,
     },
   });
 
   return ok({
-    companiesProcessed: watchedCompanies.length,
-    signalsSaved,
-    usesEdgesVerified,
-    lastRefreshed: now.toISOString(),
+    orgId: args.orgId,
+    lastRefreshedAt,
+    companiesChecked: targetCompanies.length,
+    newSignals,
+    rejectedSignals,
+    verifiedUsesEdges,
   });
 }
 
 /**
- * Cron entrypoint: refreshes watched companies across orgs.
+ * Cron entrypoint: refreshes watched companies across active orgs.
  */
-export async function refreshWatchedCompaniesAcrossOrgs(
-  limitPerOrg = 5,
-): Promise<Result<{ orgsProcessed: number; totalSignalsSaved: number; lastRefreshed: string }, AppError>> {
+export async function refreshSignalsAcrossOrgs(args?: {
+  maxOrgs?: number;
+  maxCompaniesPerOrg?: number;
+}): Promise<Result<{ orgsProcessed: number; totalNewSignals: number; ranAt: string }, AppError>> {
   const db = getDb();
   const orgRows = await db
     .selectDistinct({ orgId: companies.orgId })
     .from(companies)
     .where(isNotNull(companies.domain))
-    .limit(20);
+    .limit(args?.maxOrgs ?? 10);
 
-  let totalSignalsSaved = 0;
+  let totalNewSignals = 0;
   for (const row of orgRows) {
-    const res = await refreshWatchedCompaniesForOrg({
+    const res = await refreshSignalsForOrg({
       orgId: row.orgId,
-      limit: limitPerOrg,
+      maxCompanies: args?.maxCompaniesPerOrg ?? 5,
     });
     if (res.ok) {
-      totalSignalsSaved += res.value.signalsSaved;
+      totalNewSignals += res.value.newSignals;
     }
   }
 
   return ok({
     orgsProcessed: orgRows.length,
-    totalSignalsSaved,
-    lastRefreshed: new Date().toISOString(),
+    totalNewSignals,
+    ranAt: new Date().toISOString(),
   });
 }

@@ -18,7 +18,9 @@ export {
   type VerifyAndPersistSignalsResult,
 } from './store';
 export {
-  refreshWatchedCompaniesAcrossOrgs,
-  refreshWatchedCompaniesForOrg,
-  type RefreshSignalsSummary,
+  getSignalRefreshStatus,
+  refreshSignalsAcrossOrgs,
+  refreshSignalsForOrg,
+  type SignalRefreshResult,
+  type SignalRefreshStatus,
 } from './refresh';

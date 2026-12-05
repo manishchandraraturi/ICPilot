@@ -2,7 +2,7 @@ import { timingSafeEqual } from 'node:crypto';
 import { getServerEnv } from '@/lib/env';
 import { AppError } from '@/lib/errors';
 import { jsonError, resultToResponse } from '@/lib/http/api-response';
-import { refreshWatchedCompaniesAcrossOrgs } from '@/lib/signals';
+import { refreshSignalsAcrossOrgs } from '@/lib/signals';
 
 export const maxDuration = 60;
 
@@ -25,6 +25,6 @@ export async function GET(req: Request) {
     return jsonError(new AppError('UNAUTHENTICATED', 'Invalid cron authorization'));
   }
 
-  const result = await refreshWatchedCompaniesAcrossOrgs();
+  const result = await refreshSignalsAcrossOrgs();
   return resultToResponse(result);
 }
