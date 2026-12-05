@@ -14,3 +14,5 @@ export { createApolloProvider } from './apollo';
 export { createClearbitProvider } from './clearbit';
 export { createProspeoProvider } from './prospeo';
 export { getEnrichmentProviderStatuses, getEnrichmentProviders } from './registry';
+export { verifyDomainMx, type MxCheckResult, type MxResolver } from './mx';
+export { runEnrichmentWaterfall, type WaterfallEnrichmentSummary } from './waterfall';
