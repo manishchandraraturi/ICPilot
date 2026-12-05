@@ -34,7 +34,7 @@ describe('GET /api/health', () => {
     expect(body).toEqual({
       ok: true,
       db: 'not_configured',
-      graph: 'not_built',
+      graph: 'not_configured',
       llm: 'not_configured',
       providers: {
         tavily: 'not_configured',
@@ -84,7 +84,7 @@ describe('GET /api/health', () => {
     expect(body).toEqual({
       ok: true,
       db: 'not_configured',
-      graph: 'not_built',
+      graph: 'not_configured',
       llm: 'configured',
       providers: {
         tavily: 'configured',

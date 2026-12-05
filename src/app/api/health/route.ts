@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { getServerEnv, type ServerEnv } from '@/lib/env';
+import { isNeo4jConfigured } from '@/lib/graph/neo4j';
 import { AppError, errorToJson, toHttpStatus } from '@/lib/errors';
 import { createRequestLogger } from '@/lib/logger';
 
@@ -11,7 +12,7 @@ type ProviderStatus = 'configured' | 'not_configured';
 interface HealthPayload {
   ok: true;
   db: ProviderStatus;
-  graph: 'not_built';
+  graph: ProviderStatus;
   llm: ProviderStatus;
   providers: {
     tavily: ProviderStatus;
@@ -52,7 +53,7 @@ function buildHealthPayload(env: ServerEnv): HealthPayload {
   return {
     ok: true,
     db: toStatus(Boolean(env.DATABASE_URL)),
-    graph: 'not_built',
+    graph: isNeo4jConfigured(env) ? 'configured' : 'not_configured',
     llm: toStatus(llmConfigured),
     providers: {
       tavily: toStatus(Boolean(env.TAVILY_API_KEY)),

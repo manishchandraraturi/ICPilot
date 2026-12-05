@@ -15,7 +15,7 @@
 | P6 | Search, scraping, RAG store (sources, chunks, embeddings, SSRF guard) | DONE | 2026-12-04 | 2026-12-04 | phase-P6-done | Slices 6a–6c complete; DIS-02 DONE; optional Playwright worker deferred (D6) |
 | P7 | Module 2a: Buyer discovery with verified citations and negative-signal filter | DONE | 2026-12-04 | 2026-12-04 | phase-P7-done | Slices 7a–7d complete; DIS-01, DIS-03, DIS-04, DIS-05 DONE; evidence/P7/leads-1440x900.png |
 | P8 | Module 2b: Competitor discovery and landscape mapping | DONE | 2026-12-04 | 2026-12-05 | phase-P8-done | Slices 8a–8c complete; COM-01..COM-04 DONE; evidence/P8/competitors-1440x900.png |
-| P9 | Module 3a: Knowledge graph (Neo4j schema, sync, graph view, warm-intro paths) | TODO | | | | |
+| P9 | Module 3a: Knowledge graph (Neo4j schema, sync, graph view, warm-intro paths) | IN PROGRESS | 2026-12-05 | | | Slice 9a Neo4j driver client, constraints.cypher, idempotent MERGE sync, rebuild script |
 | P10 | Module 3b: Signal ingestion, graph reasoning queries, Fit & Intent scoring | TODO | | | | |
 | P11 | Module 4a: Enrichment pipeline (4 vendors, MX check, inline indicators) | TODO | | | | |
 | P12 | Module 4b: Outreach synthesis + HITL approval gateway | TODO | | | | |
@@ -72,7 +72,8 @@ Status values: `TODO`, `IN PROGRESS`, `BLOCKED`, `DONE`.
 - 2026-12-04 · P5/5b · Versioned ICP editor (`src/lib/icp/editor.ts`), `GET/POST /api/icp`, `PATCH /api/icp/[id]`, `/icp` glass UI (`ConfidenceRing`, `IcpFieldCard`, `IcpWorkspace`), unit + Postgres integration tests (`ICP-01`..`ICP-05` DONE) · 7bffe20
 - 2026-12-04 · P5/5a · Official NAICS/SIC lookup tables (`naics.ts`, `sic.ts`), deterministic confidence rubric (`confidence.ts`), ICP Zod schemas (`schema.ts`), and versioned `generateIcpVersion()` (`generator.ts`) (`ICP-01`..`ICP-05` IN PROGRESS) · 40053ac
 - 2026-12-04 · P4/4c-fix · Verified `npm run test:integration` (13/13 across 6 files), captured `evidence/P4/intake-1440x900.png` (`Urbanist`, `hasItalic=false`), `INT-01`..`INT-05` DONE, tagged `phase-P4-done` · 43f41f6
-- 2026-12-05 · P8/sign-off · Live Postgres `test:integration` (17/17 files, 24/24 tests), raw SQL `unverified_claims = 0`, `COM-01`..`COM-04` DONE, `phase-P8-done` · pending
+- 2026-12-05 · P9/9a · `neo4j-driver` client (`src/lib/graph/neo4j.ts`), `graph/constraints.cypher` (6 constraints + 2 indexes), Postgres -> Neo4j idempotent `MERGE` sync (`sync.ts`), `scripts/rebuild-graph.ts`, `/api/health` graph status, unit + Postgres integration tests (`GRA-01`, `GRA-02` IN PROGRESS) · pending
+- 2026-12-05 · P8/sign-off · Live Postgres `test:integration` (17/17 files, 24/24 tests), raw SQL `unverified_claims = 0`, `COM-01`..`COM-04` DONE, `phase-P8-done` · 4ea6ede
 - 2026-12-05 · P8/8c · `/api/competitors/run`, `GET /api/competitors`, `/competitors` three-lane & comparison glass UI, `tests/unit/competitors-ui.test.tsx`, `tests/integration/competitors-api.test.ts`, `evidence/P8/competitors-1440x900.png` (`test:integration` & SQL check blocked on Docker Desktop) · bd43b72
 - 2026-12-05 · P8/8b · Comparative differentiation & battlecards (`src/lib/competitors/differentiation.ts`, `COM-04`), org query & landscape summary (`query.ts`), resumable `'competitors'` job handler (`job-handler.ts`), unit + live Postgres integration tests (`COM-01`..`COM-04` IN PROGRESS) · a266729
 - 2026-12-04 · P8/8a · Competitor discovery (`src/lib/competitors/discover.ts`), classification (`direct`/`indirect`/`alternative`), pure-code claim/pricing citation verification & `"Pricing not public"` fallback (`persist.ts`), unit + live Postgres integration tests (`COM-01`..`COM-03` IN PROGRESS) · 303d29e
